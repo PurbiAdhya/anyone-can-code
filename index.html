@@ -8,130 +8,239 @@
   <script src="https://cdn.jsdelivr.net/pyodide/v314.0.2/full/pyodide.js"></script>
 
   <style>
+    :root {
+      --bg: #f6f8ff;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --blue: #4f46e5;
+      --green: #16a34a;
+      --soft-blue: #eef2ff;
+      --border: #e5e7eb;
+      --dark: #111827;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f6f7fb;
-      color: #1f2937;
+      background: var(--bg);
+      color: var(--ink);
     }
 
     header {
-      background: linear-gradient(135deg, #3b5bdb, #5f3dc4);
-      color: white;
-      padding: 22px 28px;
-    }
-
-    header h1 {
-      margin: 0;
-    }
-
-    header p {
-      margin: 6px 0 0;
-    }
-
-    .app {
-      display: grid;
-      grid-template-columns: 260px 1fr 1fr;
-      gap: 16px;
-      padding: 16px;
-      height: calc(100vh - 90px);
-    }
-
-    .panel {
+      height: 74px;
       background: white;
-      border: 1px solid #dde2f0;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.07);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
     }
 
-    .sidebar {
-      overflow-y: auto;
-      padding: 12px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .problem-btn {
-      width: 100%;
-      text-align: left;
-      padding: 10px;
-      margin-bottom: 6px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .problem-btn:hover,
-    .problem-btn.active {
-      background: #e9edff;
-    }
-
-    .main,
-    .compiler {
-      padding: 18px;
-      overflow-y: auto;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #e9edff;
-      color: #273c9f;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    textarea {
-      width: 100%;
-      height: 300px;
-      font-family: Consolas, monospace;
-      font-size: 14px;
-      padding: 12px;
+    .logo {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      border: 1px solid #cfd6e6;
-      box-sizing: border-box;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      font-size: 20px;
     }
 
+    h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    #loginArea button,
     button {
-      padding: 10px 14px;
-      margin: 6px 4px 6px 0;
       border: none;
       border-radius: 10px;
+      padding: 10px 14px;
       cursor: pointer;
       font-weight: bold;
     }
 
     .primary {
-      background: #3b5bdb;
+      background: var(--blue);
       color: white;
     }
 
     .secondary {
-      background: #e9edff;
-      color: #273c9f;
+      background: var(--soft-blue);
+      color: var(--blue);
     }
 
-    pre {
-      background: #111827;
-      color: #e5e7eb;
-      min-height: 300px;
-      padding: 14px;
+    .ghost {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 270px 1fr 1.25fr;
+      gap: 16px;
+      padding: 16px;
+      height: calc(100vh - 74px);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .sidebar {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .progressText {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .progressBar {
+      height: 9px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progressFill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+    }
+
+    .problemBtn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      padding: 11px;
       border-radius: 12px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .problemBtn:hover,
+    .problemBtn.active {
+      background: var(--soft-blue);
+    }
+
+    .problemMeta {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .main,
+    .compiler {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .example {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 340px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    pre.output {
+      background: var(--dark);
+      color: #e5e7eb;
+      min-height: 280px;
+      border-radius: 14px;
+      padding: 14px;
       white-space: pre-wrap;
       overflow-x: auto;
     }
 
-    .progress {
-      margin: 12px 0;
-      font-size: 14px;
-      color: #6b7280;
+    .successBox {
+      margin-top: 14px;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 12px;
+      border-radius: 12px;
+      display: none;
     }
 
-    @media (max-width: 950px) {
+    .status {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 1000px) {
       .app {
         grid-template-columns: 1fr;
         height: auto;
+      }
+
+      header {
+        height: auto;
+        gap: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
       }
     }
   </style>
@@ -139,14 +248,26 @@
 
 <body>
   <header>
-    <h1>Anyone Can Code</h1>
-    <p>Practice Python problems with templates, blank mode, and a browser-based Python compiler.</p>
+    <div class="brand">
+      <div class="logo">&lt;/&gt;</div>
+      <div>
+        <h1>Anyone Can Code</h1>
+        <div class="subtitle">Learn Python • Build Confidence</div>
+      </div>
+    </div>
+
+    <div id="loginArea">
+      <button class="primary" onclick="login()">Sign in with Google</button>
+    </div>
   </header>
 
   <div class="app">
     <aside class="panel sidebar">
-      <h3>Problems</h3>
-      <div class="progress" id="progressText">Completed: 0 / 100</div>
+      <h3>Course Progress</h3>
+      <div class="progressText" id="progressText">Completed: 0 / 100</div>
+      <div class="progressBar">
+        <div class="progressFill" id="progressFill"></div>
+      </div>
       <div id="problemList"></div>
     </aside>
 
@@ -156,12 +277,15 @@
       <p id="problemStatement"></p>
 
       <h4>Example</h4>
-      <pre id="problemExample" style="background:#f3f4f6;color:#1f2937;"></pre>
+      <div class="example" id="problemExample"></div>
 
-      <button class="secondary" onclick="loadTemplate()">Use Template</button>
-      <button class="secondary" onclick="loadBlank()">Blank</button>
-      <button class="primary" onclick="runCode()">Run Python</button>
-      <button class="secondary" onclick="markComplete()">Mark Complete</button>
+      <div class="actions">
+        <button class="secondary" onclick="loadTemplate()">Starter Template</button>
+        <button class="ghost" onclick="loadBlank()">Blank Code</button>
+        <button class="primary" onclick="runCode()">Run Python</button>
+        <button class="secondary" onclick="markComplete()">Mark Complete</button>
+        <button class="ghost" onclick="resetProblemCode()">Reset Code</button>
+      </div>
 
       <h3>Your Code</h3>
       <textarea id="codeEditor"></textarea>
@@ -169,12 +293,126 @@
 
     <section class="panel compiler">
       <h3>Python Compiler</h3>
-      <p id="status">Loading Python...</p>
-      <button class="primary" onclick="runCode()">Run Python</button>
+      <p class="status" id="status">Loading Python...</p>
+
+      <div class="actions">
+        <button class="primary" onclick="runCode()">Run Python</button>
+        <button class="ghost" onclick="clearOutput()">Clear Output</button>
+        <button class="secondary" onclick="saveCloudProgress()">Save to Cloud</button>
+      </div>
+
       <h4>Output</h4>
-      <pre id="output">Output will appear here.</pre>
+      <pre class="output" id="output">Output will appear here.</pre>
+
+      <div class="successBox" id="successBox">
+        Correct! Progress saved.
+      </div>
     </section>
   </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCuaNjIupfdDk7vU859WyHmHMY6V2iBCe8",
+      authDomain: "anyone-can-code-7b2b7.firebaseapp.com",
+      projectId: "anyone-can-code-7b2b7",
+      storageBucket: "anyone-can-code-7b2b7.firebasestorage.app",
+      messagingSenderId: "228869534515",
+      appId: "1:228869534515:web:1d8fe45e9c02b864ac4446",
+      measurementId: "G-Z8VBVPNVEZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    window.currentUser = null;
+
+    window.login = async function () {
+      await signInWithPopup(auth, provider);
+    };
+
+    window.logout = async function () {
+      await signOut(auth);
+    };
+
+    onAuthStateChanged(auth, async function (user) {
+      window.currentUser = user;
+
+      if (user) {
+        document.getElementById("loginArea").innerHTML = `
+          <span class="subtitle">Signed in as ${user.displayName}</span>
+          <button class="ghost" onclick="logout()">Log out</button>
+        `;
+        await loadCloudProgress();
+      } else {
+        document.getElementById("loginArea").innerHTML = `
+          <button class="primary" onclick="login()">Sign in with Google</button>
+        `;
+      }
+    });
+
+    window.saveCloudProgress = async function () {
+      if (!window.currentUser) {
+        alert("Please sign in first.");
+        return;
+      }
+
+      const data = {
+        completedProblems: [...window.completed],
+        savedCodes: window.savedCodes,
+        lastProblemId: window.currentProblem.id,
+        updatedAt: new Date().toISOString()
+      };
+
+      await setDoc(
+        doc(db, "users", window.currentUser.uid, "progress", "main"),
+        data
+      );
+
+      document.getElementById("status").textContent = "Saved to cloud.";
+    };
+
+    window.loadCloudProgress = async function () {
+      if (!window.currentUser) return;
+
+      const snap = await getDoc(
+        doc(db, "users", window.currentUser.uid, "progress", "main")
+      );
+
+      if (snap.exists()) {
+        const data = snap.data();
+
+        window.completed = new Set(data.completedProblems || []);
+        window.savedCodes = data.savedCodes || {};
+
+        localStorage.setItem("completedProblems", JSON.stringify([...window.completed]));
+        localStorage.setItem("savedCodes", JSON.stringify(window.savedCodes));
+
+        const lastId = data.lastProblemId || 1;
+        selectProblem(lastId);
+        renderProblems();
+
+        document.getElementById("status").textContent = "Cloud progress loaded.";
+      }
+    };
+  </script>
 
   <script>
     const problems = [
@@ -191,32 +429,95 @@
         title: "Add Two Numbers",
         topic: "Variables",
         statement: "Create two numbers and print their sum.",
-        example: "a = 4, b = 7\nOutput: 11",
+        example: "a = 4\nb = 7\nOutput: 11",
         template: "a = 4\nb = 7\nprint(a + b)"
       },
       {
         id: 3,
+        title: "User Input",
+        topic: "Input",
+        statement: "Ask the user for their name and print a greeting.",
+        example: "Input: Purbi\nOutput: Hello, Purbi",
+        template: "name = input('Enter your name: ')\nprint('Hello, ' + name)"
+      },
+      {
+        id: 4,
         title: "Even or Odd",
         topic: "Conditionals",
         statement: "Check whether a number is even or odd.",
         example: "number = 9\nOutput: Odd",
         template: "number = 9\n\nif number % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')"
+      },
+      {
+        id: 5,
+        title: "Largest Number",
+        topic: "Conditionals",
+        statement: "Given three numbers, print the largest number.",
+        example: "a = 3, b = 7, c = 1\nOutput: 7",
+        template: "a = 3\nb = 7\nc = 1\n\nif a >= b and a >= c:\n    print(a)\nelif b >= a and b >= c:\n    print(b)\nelse:\n    print(c)"
+      },
+      {
+        id: 6,
+        title: "Count 1 to 10",
+        topic: "Loops",
+        statement: "Use a loop to print numbers from 1 to 10.",
+        example: "Output:\n1\n2\n3\n...\n10",
+        template: "for i in range(1, 11):\n    print(i)"
+      },
+      {
+        id: 7,
+        title: "Sum from 1 to n",
+        topic: "Loops",
+        statement: "Find the sum of all numbers from 1 to n.",
+        example: "n = 5\nOutput: 15",
+        template: "n = 5\ntotal = 0\n\nfor i in range(1, n + 1):\n    total += i\n\nprint(total)"
+      },
+      {
+        id: 8,
+        title: "Factorial",
+        topic: "Loops",
+        statement: "Calculate the factorial of a number.",
+        example: "n = 5\nOutput: 120",
+        template: "n = 5\nfactorial = 1\n\nfor i in range(1, n + 1):\n    factorial *= i\n\nprint(factorial)"
+      },
+      {
+        id: 9,
+        title: "String Length",
+        topic: "Strings",
+        statement: "Print the length of a word.",
+        example: "word = Python\nOutput: 6",
+        template: "word = 'Python'\nprint(len(word))"
+      },
+      {
+        id: 10,
+        title: "List Sum",
+        topic: "Lists",
+        statement: "Find the sum of numbers in a list.",
+        example: "numbers = [2, 4, 6]\nOutput: 12",
+        template: "numbers = [2, 4, 6]\ntotal = 0\n\nfor number in numbers:\n    total += number\n\nprint(total)"
       }
     ];
 
-    for (let i = 4; i <= 100; i++) {
+    const topics = [
+      "Basics", "Variables", "Input", "Conditionals", "Loops",
+      "Strings", "Lists", "Functions", "Dictionaries", "Mini Challenge"
+    ];
+
+    for (let i = 11; i <= 100; i++) {
+      const topic = topics[(i - 1) % topics.length];
       problems.push({
         id: i,
         title: "Practice Problem " + i,
-        topic: "Python Practice",
+        topic,
         statement: "Replace this with your selected Python problem.",
         example: "Input: sample\nOutput: sample",
-        template: "# Practice Problem " + i + "\n# Write your code here\n"
+        template: "# Practice Problem " + i + "\n# Topic: " + topic + "\n\n"
       });
     }
 
-    let currentProblem = problems[0];
-    let completed = new Set(JSON.parse(localStorage.getItem("completedProblems") || "[]"));
+    window.currentProblem = problems[0];
+    window.completed = new Set(JSON.parse(localStorage.getItem("completedProblems") || "[]"));
+    window.savedCodes = JSON.parse(localStorage.getItem("savedCodes") || "{}");
 
     let pyodideReadyPromise = loadPyodide();
 
@@ -230,36 +531,52 @@
 
       problems.forEach(problem => {
         const btn = document.createElement("button");
-        btn.className = "problem-btn";
-        if (problem.id === currentProblem.id) btn.classList.add("active");
+        btn.className = "problemBtn";
+        if (problem.id === window.currentProblem.id) btn.classList.add("active");
 
-        btn.innerHTML = `${problem.id}. ${problem.title} ${completed.has(problem.id) ? "✓" : ""}`;
+        btn.innerHTML = `
+          <strong>${problem.id}. ${problem.title} ${window.completed.has(problem.id) ? "✓" : ""}</strong>
+          <div class="problemMeta">${problem.topic}</div>
+        `;
+
         btn.onclick = () => selectProblem(problem.id);
-
         list.appendChild(btn);
       });
 
+      const percent = (window.completed.size / problems.length) * 100;
+
       document.getElementById("progressText").textContent =
-        `Completed: ${completed.size} / ${problems.length}`;
+        `Completed: ${window.completed.size} / ${problems.length}`;
+
+      document.getElementById("progressFill").style.width = percent + "%";
     }
 
     function selectProblem(id) {
-      currentProblem = problems.find(p => p.id === id);
+      window.currentProblem = problems.find(p => p.id === id);
 
-      document.getElementById("topicTag").textContent = currentProblem.topic;
+      document.getElementById("topicTag").textContent = window.currentProblem.topic;
       document.getElementById("problemTitle").textContent =
-        `${currentProblem.id}. ${currentProblem.title}`;
-      document.getElementById("problemStatement").textContent = currentProblem.statement;
-      document.getElementById("problemExample").textContent = currentProblem.example;
+        `${window.currentProblem.id}. ${window.currentProblem.title}`;
+      document.getElementById("problemStatement").textContent = window.currentProblem.statement;
+      document.getElementById("problemExample").textContent = window.currentProblem.example;
 
-      const savedCode = localStorage.getItem("code_" + currentProblem.id);
-      document.getElementById("codeEditor").value = savedCode || currentProblem.template;
+      document.getElementById("codeEditor").value =
+        window.savedCodes[window.currentProblem.id] || window.currentProblem.template;
+
+      document.getElementById("successBox").style.display = "none";
 
       renderProblems();
     }
 
+    function saveCode() {
+      window.savedCodes[window.currentProblem.id] =
+        document.getElementById("codeEditor").value;
+
+      localStorage.setItem("savedCodes", JSON.stringify(window.savedCodes));
+    }
+
     function loadTemplate() {
-      document.getElementById("codeEditor").value = currentProblem.template;
+      document.getElementById("codeEditor").value = window.currentProblem.template;
       saveCode();
     }
 
@@ -268,11 +585,14 @@
       saveCode();
     }
 
-    function saveCode() {
-      localStorage.setItem(
-        "code_" + currentProblem.id,
-        document.getElementById("codeEditor").value
-      );
+    function resetProblemCode() {
+      document.getElementById("codeEditor").value = window.currentProblem.template;
+      saveCode();
+      clearOutput();
+    }
+
+    function clearOutput() {
+      document.getElementById("output").textContent = "Output will appear here.";
     }
 
     async function runCode() {
@@ -289,15 +609,19 @@
         const pyodide = await pyodideReadyPromise;
 
         pyodide.setStdout({
-          batched: function(text) {
+          batched: text => {
             output.textContent += text + "\n";
           }
         });
 
         pyodide.setStderr({
-          batched: function(text) {
+          batched: text => {
             output.textContent += text + "\n";
           }
+        });
+
+        pyodide.setStdin({
+          stdin: () => prompt("Python input:") || ""
         });
 
         const result = await pyodide.runPythonAsync(code);
@@ -313,10 +637,18 @@
       }
     }
 
-    function markComplete() {
-      completed.add(currentProblem.id);
-      localStorage.setItem("completedProblems", JSON.stringify([...completed]));
+    async function markComplete() {
+      window.completed.add(window.currentProblem.id);
+
+      localStorage.setItem("completedProblems", JSON.stringify([...window.completed]));
+
       renderProblems();
+
+      document.getElementById("successBox").style.display = "block";
+
+      if (typeof saveCloudProgress === "function" && window.currentUser) {
+        await saveCloudProgress();
+      }
     }
 
     document.getElementById("codeEditor").addEventListener("input", saveCode);
