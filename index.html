@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anyone Can Code</title>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.2/full/pyodide.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      color: #1f2937;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3b5bdb, #5f3dc4);
+      color: white;
+      padding: 22px 28px;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    header p {
+      margin: 6px 0 0;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 260px 1fr 1fr;
+      gap: 16px;
+      padding: 16px;
+      height: calc(100vh - 90px);
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #dde2f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.07);
+    }
+
+    .sidebar {
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .problem-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .problem-btn:hover,
+    .problem-btn.active {
+      background: #e9edff;
+    }
+
+    .main,
+    .compiler {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e9edff;
+      color: #273c9f;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #cfd6e6;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 10px 14px;
+      margin: 6px 4px 6px 0;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #3b5bdb;
+      color: white;
+    }
+
+    .secondary {
+      background: #e9edff;
+      color: #273c9f;
+    }
+
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      min-height: 300px;
+      padding: 14px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .progress {
+      margin: 12px 0;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 950px) {
+      .app {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Anyone Can Code</h1>
+    <p>Practice Python problems with templates, blank mode, and a browser-based Python compiler.</p>
+  </header>
+
+  <div class="app">
+    <aside class="panel sidebar">
+      <h3>Problems</h3>
+      <div class="progress" id="progressText">Completed: 0 / 100</div>
+      <div id="problemList"></div>
+    </aside>
+
+    <main class="panel main">
+      <span class="tag" id="topicTag"></span>
+      <h2 id="problemTitle"></h2>
+      <p id="problemStatement"></p>
+
+      <h4>Example</h4>
+      <pre id="problemExample" style="background:#f3f4f6;color:#1f2937;"></pre>
+
+      <button class="secondary" onclick="loadTemplate()">Use Template</button>
+      <button class="secondary" onclick="loadBlank()">Blank</button>
+      <button class="primary" onclick="runCode()">Run Python</button>
+      <button class="secondary" onclick="markComplete()">Mark Complete</button>
+
+      <h3>Your Code</h3>
+      <textarea id="codeEditor"></textarea>
+    </main>
+
+    <section class="panel compiler">
+      <h3>Python Compiler</h3>
+      <p id="status">Loading Python...</p>
+      <button class="primary" onclick="runCode()">Run Python</button>
+      <h4>Output</h4>
+      <pre id="output">Output will appear here.</pre>
+    </section>
+  </div>
+
+  <script>
+    const problems = [
+      {
+        id: 1,
+        title: "Print Hello World",
+        topic: "Basics",
+        statement: "Write a program that prints Hello, world!",
+        example: "Output:\nHello, world!",
+        template: 'print("Hello, world!")'
+      },
+      {
+        id: 2,
+        title: "Add Two Numbers",
+        topic: "Variables",
+        statement: "Create two numbers and print their sum.",
+        example: "a = 4, b = 7\nOutput: 11",
+        template: "a = 4\nb = 7\nprint(a + b)"
+      },
+      {
+        id: 3,
+        title: "Even or Odd",
+        topic: "Conditionals",
+        statement: "Check whether a number is even or odd.",
+        example: "number = 9\nOutput: Odd",
+        template: "number = 9\n\nif number % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')"
+      }
+    ];
+
+    for (let i = 4; i <= 100; i++) {
+      problems.push({
+        id: i,
+        title: "Practice Problem " + i,
+        topic: "Python Practice",
+        statement: "Replace this with your selected Python problem.",
+        example: "Input: sample\nOutput: sample",
+        template: "# Practice Problem " + i + "\n# Write your code here\n"
+      });
+    }
+
+    let currentProblem = problems[0];
+    let completed = new Set(JSON.parse(localStorage.getItem("completedProblems") || "[]"));
+
+    let pyodideReadyPromise = loadPyodide();
+
+    pyodideReadyPromise.then(() => {
+      document.getElementById("status").textContent = "Python is ready.";
+    });
+
+    function renderProblems() {
+      const list = document.getElementById("problemList");
+      list.innerHTML = "";
+
+      problems.forEach(problem => {
+        const btn = document.createElement("button");
+        btn.className = "problem-btn";
+        if (problem.id === currentProblem.id) btn.classList.add("active");
+
+        btn.innerHTML = `${problem.id}. ${problem.title} ${completed.has(problem.id) ? "✓" : ""}`;
+        btn.onclick = () => selectProblem(problem.id);
+
+        list.appendChild(btn);
+      });
+
+      document.getElementById("progressText").textContent =
+        `Completed: ${completed.size} / ${problems.length}`;
+    }
+
+    function selectProblem(id) {
+      currentProblem = problems.find(p => p.id === id);
+
+      document.getElementById("topicTag").textContent = currentProblem.topic;
+      document.getElementById("problemTitle").textContent =
+        `${currentProblem.id}. ${currentProblem.title}`;
+      document.getElementById("problemStatement").textContent = currentProblem.statement;
+      document.getElementById("problemExample").textContent = currentProblem.example;
+
+      const savedCode = localStorage.getItem("code_" + currentProblem.id);
+      document.getElementById("codeEditor").value = savedCode || currentProblem.template;
+
+      renderProblems();
+    }
+
+    function loadTemplate() {
+      document.getElementById("codeEditor").value = currentProblem.template;
+      saveCode();
+    }
+
+    function loadBlank() {
+      document.getElementById("codeEditor").value = "";
+      saveCode();
+    }
+
+    function saveCode() {
+      localStorage.setItem(
+        "code_" + currentProblem.id,
+        document.getElementById("codeEditor").value
+      );
+    }
+
+    async function runCode() {
+      saveCode();
+
+      const output = document.getElementById("output");
+      const status = document.getElementById("status");
+      const code = document.getElementById("codeEditor").value;
+
+      output.textContent = "";
+      status.textContent = "Running...";
+
+      try {
+        const pyodide = await pyodideReadyPromise;
+
+        pyodide.setStdout({
+          batched: function(text) {
+            output.textContent += text + "\n";
+          }
+        });
+
+        pyodide.setStderr({
+          batched: function(text) {
+            output.textContent += text + "\n";
+          }
+        });
+
+        const result = await pyodide.runPythonAsync(code);
+
+        if (result !== undefined) {
+          output.textContent += result;
+        }
+
+        status.textContent = "Python is ready.";
+      } catch (error) {
+        output.textContent = error;
+        status.textContent = "Error.";
+      }
+    }
+
+    function markComplete() {
+      completed.add(currentProblem.id);
+      localStorage.setItem("completedProblems", JSON.stringify([...completed]));
+      renderProblems();
+    }
+
+    document.getElementById("codeEditor").addEventListener("input", saveCode);
+
+    selectProblem(1);
+    renderProblems();
+  </script>
+</body>
+</html>
