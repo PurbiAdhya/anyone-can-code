@@ -3,658 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anyone Can Code</title>
-
-  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.2/full/pyodide.js"></script>
-
+  <title>Pierre Tutor</title>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
   <style>
-    :root {
-      --bg: #f6f8ff;
-      --card: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --blue: #4f46e5;
-      --green: #16a34a;
-      --soft-blue: #eef2ff;
-      --border: #e5e7eb;
-      --dark: #111827;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-
-    header {
-      height: 74px;
-      background: white;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 22px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: white;
-      display: grid;
-      place-items: center;
-      font-weight: bold;
-      font-size: 20px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 22px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    #loginArea button,
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .primary {
-      background: var(--blue);
-      color: white;
-    }
-
-    .secondary {
-      background: var(--soft-blue);
-      color: var(--blue);
-    }
-
-    .ghost {
-      background: white;
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
-
-    .app {
-      display: grid;
-      grid-template-columns: 270px 1fr 1.25fr;
-      gap: 16px;
-      padding: 16px;
-      height: calc(100vh - 74px);
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    .sidebar {
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .progressText {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 10px 0;
-    }
-
-    .progressBar {
-      height: 9px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .progressFill {
-      height: 100%;
-      width: 0%;
-      background: var(--green);
-    }
-
-    .problemBtn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      padding: 11px;
-      border-radius: 12px;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-
-    .problemBtn:hover,
-    .problemBtn.active {
-      background: var(--soft-blue);
-    }
-
-    .problemMeta {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 3px;
-    }
-
-    .main,
-    .compiler {
-      padding: 20px;
-      overflow-y: auto;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .example {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      white-space: pre-wrap;
-      font-family: Consolas, monospace;
-      font-size: 14px;
-    }
-
-    textarea {
-      width: 100%;
-      height: 340px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      font-family: Consolas, monospace;
-      font-size: 14px;
-      resize: vertical;
-      outline: none;
-    }
-
-    textarea:focus {
-      border-color: var(--blue);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0;
-    }
-
-    pre.output {
-      background: var(--dark);
-      color: #e5e7eb;
-      min-height: 280px;
-      border-radius: 14px;
-      padding: 14px;
-      white-space: pre-wrap;
-      overflow-x: auto;
-    }
-
-    .successBox {
-      margin-top: 14px;
-      background: #ecfdf5;
-      border: 1px solid #bbf7d0;
-      color: #166534;
-      padding: 12px;
-      border-radius: 12px;
-      display: none;
-    }
-
-    .status {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    @media (max-width: 1000px) {
-      .app {
-        grid-template-columns: 1fr;
-        height: auto;
-      }
-
-      header {
-        height: auto;
-        gap: 12px;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 16px;
-      }
-    }
+    :root{--bg:#f6f8fc;--panel:#fff;--soft:#f9fbff;--ink:#111827;--muted:#667085;--line:#dfe7f3;--accent:#173b91;--accent2:#eef4ff;--good:#167a42;--bad:#b42318;--code:#fbfcff;--codeInk:#14213d;--shadow:0 12px 30px rgba(15,23,42,.07)}
+    body.dark{--bg:#0b1020;--panel:#111827;--soft:#151f32;--ink:#eef3ff;--muted:#a8b4c8;--line:#25314a;--accent:#9bb7ff;--accent2:#192747;--good:#7ee2aa;--bad:#ff9a92;--code:#0f172a;--codeInk:#eaf0ff;--shadow:none}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:15px} button{font:inherit;border:0;border-radius:10px;padding:9px 13px;font-weight:650;cursor:pointer;background:var(--accent2);color:var(--accent)} button.primary{background:var(--accent);color:#fff} button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+    header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20} .brand{display:flex;align-items:center;gap:14px} .logo{width:50px;height:50px;object-fit:contain;border-radius:14px} .brand h1{margin:0;font-size:22px;letter-spacing:-.02em} .brand p{margin:2px 0 0;color:var(--muted);font-size:13px} .top-actions{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px} .switch{position:relative;width:48px;height:26px} .switch input{display:none} .slider{position:absolute;inset:0;border-radius:999px;background:#c8d1e3;cursor:pointer} .slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)} .switch input:checked+.slider{background:var(--accent)} .switch input:checked+.slider:before{transform:translateX(22px)}
+    .app{display:grid;grid-template-columns:310px minmax(360px,.95fr) minmax(470px,1.15fr);gap:16px;padding:16px;height:calc(100vh - 74px)} .app.about-mode{grid-template-columns:310px 1fr} .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden} .sidebar,.concept,.right{min-height:0;overflow:auto} .sidebar{padding:16px} .concept.full{grid-column:2 / -1} .section-title{text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-size:12px;font-weight:800;margin:4px 0 12px} .unit{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--soft);overflow:hidden} .unit-head{width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;color:var(--ink);text-align:left;border-radius:0;padding:13px 14px} .unit-body{padding:5px 8px 11px} .unit-body.collapsed{display:none} .foundation-title{padding:12px 9px 6px;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+    .nav-row{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;color:var(--ink);border-radius:10px;padding:10px 9px;margin:2px 0;font-weight:500} .nav-row:hover,.nav-row.active{background:var(--accent2);color:var(--accent)} .nav-row.about{border-top:1px solid var(--line);margin-top:14px;padding-top:12px} .dot{width:10px;height:10px;border:1.6px solid var(--muted);border-radius:50%;margin-top:5px;flex:none} .done .dot{background:var(--good);border-color:var(--good)} .nav-main{line-height:1.3} .nav-small{display:block;font-size:12px;color:var(--muted);margin-top:2px} .progress-box{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:14px;margin-top:12px} .progress-line{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px} .bar{height:8px;background:#e6edf8;border-radius:999px;overflow:hidden} .dark .bar{background:#253049} .fill{height:100%;background:var(--accent);width:0%} .note{color:var(--muted);line-height:1.55;font-size:13px}
+    .concept{padding:18px} .crumb{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:14px} .concept h2{font-size:26px;line-height:1.2;margin:0 0 10px} .concept h3{font-size:15px;margin:0 0 9px} .concept p{color:var(--muted);line-height:1.65} .card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:var(--panel)} .soft-card{background:var(--soft)} .math-example,.code-sample,pre.output{font-family:Consolas,Monaco,monospace;white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--soft);color:var(--codeInk);line-height:1.5} .translation{display:grid;grid-template-columns:1fr 1fr;gap:12px} .about-title{font-size:32px;margin:0 0 10px} .form-button{display:inline-block;text-decoration:none;background:var(--accent);color:#fff;padding:11px 15px;border-radius:11px;font-weight:750;margin-top:8px} table{width:100%;border-collapse:collapse;margin-top:8px} th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top} th{background:var(--soft)} code{background:var(--accent2);padding:1px 5px;border-radius:5px;color:var(--accent)}
+    .right{display:flex;flex-direction:column} .right-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)} .right-body{padding:16px;overflow:auto} .stepbar{display:flex;gap:7px;margin:2px 0 14px} .stepdot{height:7px;flex:1;border-radius:999px;background:var(--line)} .stepdot.active{background:var(--accent)} .question{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:13px;margin-bottom:12px} .question strong{display:block;margin-bottom:8px} .option{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-weight:500;margin:6px 0;padding:9px 10px} .option.selected{border-color:var(--accent);background:var(--accent2);color:var(--accent)} .option.correct{border-color:var(--good);background:rgba(22,122,66,.12)} .option.wrong{border-color:var(--bad);background:rgba(180,35,24,.10)} .feedback{min-height:22px;color:var(--muted);font-size:13px;margin:8px 0 0} .right-actions{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0} .editor-shell{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code);margin-top:12px} .editor-top{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px} .editor-grid{display:grid;grid-template-columns:46px 1fr;min-height:240px} .lines{font-family:Consolas,Monaco,monospace;line-height:1.5;padding:12px 9px;text-align:right;color:var(--muted);border-right:1px solid var(--line);white-space:pre;overflow:hidden;user-select:none} .editor-grid textarea{width:100%;min-height:240px;border:0;outline:0;resize:vertical;padding:12px;background:var(--code);color:var(--codeInk);font-family:Consolas,Monaco,monospace;font-size:14px;line-height:1.5} .blank-title{font-weight:800;margin:12px 0 6px} pre.output{min-height:120px;margin:0} .status{color:var(--muted);font-size:12px} .hidden{display:none!important} .toast{display:none;border:1px solid #b9efd0;background:#edfff5;color:#13663b;padding:10px;border-radius:12px;margin-top:10px} .dark .toast{background:#123322;color:#bff7d4;border-color:#285b3e}
+    @media(max-width:1150px){.app,.app.about-mode{grid-template-columns:1fr;height:auto}.concept.full{grid-column:auto}.sidebar,.concept,.right{max-height:none}.translation{grid-template-columns:1fr}header{height:auto;flex-direction:column;align-items:flex-start;gap:12px;padding:16px}}
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="brand">
-      <div class="logo">&lt;/&gt;</div>
-      <div>
-        <h1>Anyone Can Code</h1>
-        <div class="subtitle">Learn Python • Build Confidence</div>
-      </div>
-    </div>
-
-    <div id="loginArea">
-      <button class="primary" onclick="login()">Sign in with Google</button>
-    </div>
-  </header>
-
-  <div class="app">
-    <aside class="panel sidebar">
-      <h3>Course Progress</h3>
-      <div class="progressText" id="progressText">Completed: 0 / 100</div>
-      <div class="progressBar">
-        <div class="progressFill" id="progressFill"></div>
-      </div>
-      <div id="problemList"></div>
-    </aside>
-
-    <main class="panel main">
-      <span class="tag" id="topicTag"></span>
-      <h2 id="problemTitle"></h2>
-      <p id="problemStatement"></p>
-
-      <h4>Example</h4>
-      <div class="example" id="problemExample"></div>
-
-      <div class="actions">
-        <button class="secondary" onclick="loadTemplate()">Starter Template</button>
-        <button class="ghost" onclick="loadBlank()">Blank Code</button>
-        <button class="primary" onclick="runCode()">Run Python</button>
-        <button class="secondary" onclick="markComplete()">Mark Complete</button>
-        <button class="ghost" onclick="resetProblemCode()">Reset Code</button>
-      </div>
-
-      <h3>Your Code</h3>
-      <textarea id="codeEditor"></textarea>
-    </main>
-
-    <section class="panel compiler">
-      <h3>Python Compiler</h3>
-      <p class="status" id="status">Loading Python...</p>
-
-      <div class="actions">
-        <button class="primary" onclick="runCode()">Run Python</button>
-        <button class="ghost" onclick="clearOutput()">Clear Output</button>
-        <button class="secondary" onclick="saveCloudProgress()">Save to Cloud</button>
-      </div>
-
-      <h4>Output</h4>
-      <pre class="output" id="output">Output will appear here.</pre>
-
-      <div class="successBox" id="successBox">
-        Correct! Progress saved.
-      </div>
-    </section>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
-
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      getDoc
-    } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCuaNjIupfdDk7vU859WyHmHMY6V2iBCe8",
-      authDomain: "anyone-can-code-7b2b7.firebaseapp.com",
-      projectId: "anyone-can-code-7b2b7",
-      storageBucket: "anyone-can-code-7b2b7.firebasestorage.app",
-      messagingSenderId: "228869534515",
-      appId: "1:228869534515:web:1d8fe45e9c02b864ac4446",
-      measurementId: "G-Z8VBVPNVEZ"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
-    window.currentUser = null;
-
-    window.login = async function () {
-      await signInWithPopup(auth, provider);
-    };
-
-    window.logout = async function () {
-      await signOut(auth);
-    };
-
-    onAuthStateChanged(auth, async function (user) {
-      window.currentUser = user;
-
-      if (user) {
-        document.getElementById("loginArea").innerHTML = `
-          <span class="subtitle">Signed in as ${user.displayName}</span>
-          <button class="ghost" onclick="logout()">Log out</button>
-        `;
-        await loadCloudProgress();
-      } else {
-        document.getElementById("loginArea").innerHTML = `
-          <button class="primary" onclick="login()">Sign in with Google</button>
-        `;
-      }
-    });
-
-    window.saveCloudProgress = async function () {
-      if (!window.currentUser) {
-        alert("Please sign in first.");
-        return;
-      }
-
-      const data = {
-        completedProblems: [...window.completed],
-        savedCodes: window.savedCodes,
-        lastProblemId: window.currentProblem.id,
-        updatedAt: new Date().toISOString()
-      };
-
-      await setDoc(
-        doc(db, "users", window.currentUser.uid, "progress", "main"),
-        data
-      );
-
-      document.getElementById("status").textContent = "Saved to cloud.";
-    };
-
-    window.loadCloudProgress = async function () {
-      if (!window.currentUser) return;
-
-      const snap = await getDoc(
-        doc(db, "users", window.currentUser.uid, "progress", "main")
-      );
-
-      if (snap.exists()) {
-        const data = snap.data();
-
-        window.completed = new Set(data.completedProblems || []);
-        window.savedCodes = data.savedCodes || {};
-
-        localStorage.setItem("completedProblems", JSON.stringify([...window.completed]));
-        localStorage.setItem("savedCodes", JSON.stringify(window.savedCodes));
-
-        const lastId = data.lastProblemId || 1;
-        selectProblem(lastId);
-        renderProblems();
-
-        document.getElementById("status").textContent = "Cloud progress loaded.";
-      }
-    };
-  </script>
-
-  <script>
-    const problems = [
-      {
-        id: 1,
-        title: "Print Hello World",
-        topic: "Basics",
-        statement: "Write a program that prints Hello, world!",
-        example: "Output:\nHello, world!",
-        template: 'print("Hello, world!")'
-      },
-      {
-        id: 2,
-        title: "Add Two Numbers",
-        topic: "Variables",
-        statement: "Create two numbers and print their sum.",
-        example: "a = 4\nb = 7\nOutput: 11",
-        template: "a = 4\nb = 7\nprint(a + b)"
-      },
-      {
-        id: 3,
-        title: "User Input",
-        topic: "Input",
-        statement: "Ask the user for their name and print a greeting.",
-        example: "Input: Purbi\nOutput: Hello, Purbi",
-        template: "name = input('Enter your name: ')\nprint('Hello, ' + name)"
-      },
-      {
-        id: 4,
-        title: "Even or Odd",
-        topic: "Conditionals",
-        statement: "Check whether a number is even or odd.",
-        example: "number = 9\nOutput: Odd",
-        template: "number = 9\n\nif number % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')"
-      },
-      {
-        id: 5,
-        title: "Largest Number",
-        topic: "Conditionals",
-        statement: "Given three numbers, print the largest number.",
-        example: "a = 3, b = 7, c = 1\nOutput: 7",
-        template: "a = 3\nb = 7\nc = 1\n\nif a >= b and a >= c:\n    print(a)\nelif b >= a and b >= c:\n    print(b)\nelse:\n    print(c)"
-      },
-      {
-        id: 6,
-        title: "Count 1 to 10",
-        topic: "Loops",
-        statement: "Use a loop to print numbers from 1 to 10.",
-        example: "Output:\n1\n2\n3\n...\n10",
-        template: "for i in range(1, 11):\n    print(i)"
-      },
-      {
-        id: 7,
-        title: "Sum from 1 to n",
-        topic: "Loops",
-        statement: "Find the sum of all numbers from 1 to n.",
-        example: "n = 5\nOutput: 15",
-        template: "n = 5\ntotal = 0\n\nfor i in range(1, n + 1):\n    total += i\n\nprint(total)"
-      },
-      {
-        id: 8,
-        title: "Factorial",
-        topic: "Loops",
-        statement: "Calculate the factorial of a number.",
-        example: "n = 5\nOutput: 120",
-        template: "n = 5\nfactorial = 1\n\nfor i in range(1, n + 1):\n    factorial *= i\n\nprint(factorial)"
-      },
-      {
-        id: 9,
-        title: "String Length",
-        topic: "Strings",
-        statement: "Print the length of a word.",
-        example: "word = Python\nOutput: 6",
-        template: "word = 'Python'\nprint(len(word))"
-      },
-      {
-        id: 10,
-        title: "List Sum",
-        topic: "Lists",
-        statement: "Find the sum of numbers in a list.",
-        example: "numbers = [2, 4, 6]\nOutput: 12",
-        template: "numbers = [2, 4, 6]\ntotal = 0\n\nfor number in numbers:\n    total += number\n\nprint(total)"
-      }
-    ];
-
-    const topics = [
-      "Basics", "Variables", "Input", "Conditionals", "Loops",
-      "Strings", "Lists", "Functions", "Dictionaries", "Mini Challenge"
-    ];
-
-    for (let i = 11; i <= 100; i++) {
-      const topic = topics[(i - 1) % topics.length];
-      problems.push({
-        id: i,
-        title: "Practice Problem " + i,
-        topic,
-        statement: "Replace this with your selected Python problem.",
-        example: "Input: sample\nOutput: sample",
-        template: "# Practice Problem " + i + "\n# Topic: " + topic + "\n\n"
+<header><div class="brand"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADyCAYAAADukEERAABYVUlEQVR4nO29d1hcaZbm+d6IwEpCeO+EAGGEHMJ7J+S9MpW2slxXdXW12amZnt6nZ2b32e7t6Wm/NdVlsqq6qtIr5b0DhPfeexfeG8K7b/8IyBREBEJKQAHE7498noRQcOPGfe/9znfOeQ9FCIGT18dnd2dIT78IcbE78b1LsZS91zX0ikljMw+J8T44WRhq93VO1h7G6z6Arcq9ag6pqeegspoNjdaIb72zZ9nX8wUaXLs5CXdXOrp7xSQ3JwSFqf5O8bwGnKJZZ2o7RaShmYenFbMYGJZBrTLAz88dZvPy/85kMkOh0GOIo8I0cw6tHXz0l0SQjLQgpCV6O8WzjjhFs060DUtIe7sIFVUstHcJIZPpoDdYlEIIgfkFqjGbzSCEwGAwQyjUoraei5FRGdo7BCgrjSDvnIp2CmedcIpmjWkdYJOBISVq63lobBFAINBCp7cIYAFCAKPBsOz76HU6EDOZfz2BTmcCi63C3QfT6OkXobWNQ7Iz/REWTEPuIfuxkZNvjlM0a0Rr/xQZGJSiq0+FhiYxpmbmoNOZYTbb2nghIFh+Q8bWho3ZTKDWmDA2rgCXp0ZHlwiZaTvB5WnJpeN7ncJZI5yiWQOqWrmkpk6I6loeRsaVUKmMMBrtL78oioKLi8uy7+nq5gaKZlsHJhOBQmFAb78Ms0w1hkbU4AlpJO1wIDKTnZsFq41TNKvMrz4fI5XP2Ght50Mq1cFgJDafEs9DURRoNPqyr6HT6QBl//onBDAYzBCJdWhsFmFqRoPuPimmClXkrZNRTuGsIk7RrBJXHs6S6loO6ho44HBU0OrMLxTLWkAIgVZnwixzDgKhBr29YnT3ikh+bihO5Ic4xbMKOEXzDXnUwCN1jTw8e8bC2KQcGo0RJpNtsbi50cFg0KBSLR/0vwz23tNkIlCpDBgelYLDU6G9U4jePjHJzgpCwaEAp3i+AU7RvCL1PWLS3MJHZTUbvX1izM3pYbATt7i60hARth2JiT6QSHRoauGvylOIooCoyO3Yt9cPI2NyjE9YRPs8RiOBVKpDe6cAU9MKtHUIMFQaTn74drxTOK+IUzSvwK+vjJOqGjba2gQQSbTQ620vxeh0CoEBHjh4IABF+aFI2OODB49m0dzKx2qs3CiKQnSkF7717h7w+Bo8fjqLtg4+2Bw1jMbFW9p6vRk8vgbPatkYHZeho1tESgrCcPmEM955WZyieQmuPWKS6jo2auo5YHPU0OmMNjP5FAXs9HJF4h4vFOSHo6gwHPkHLLtYlc9YZDWvUgaDQmlGEAUAe2K9yNOqbWhoEmJwWAG+QL1InIQQaLUmTM/MgS/QoK9PjO4+McnPCcHxPGe8s1KcolkBjxv5pK6Ri5oaNkbGZFAvE7ds82QgNnYnUg/6IjfLH2+d3LNuF2Naki+VluSL+/umSWubDLUNXAyNSCGX6xe9zmQiUCoNGBySgsVWorNTiP5+CcnKDEbeQT+neF6AUzTL0NQnIU0tfFTVsNHdI4JiTg+DwX7cEh62HRlpgSguDMO7p3e9tovvRH40dSIfuHMogDytYqG5hY/xSQW02sXxjsFohkSqQ0u7AJPTCrR3CTFUHEb+6HKcUzjL4BSNHX57dZw8q+WgtU0AoUgDnc5kMw6h0yxxy4ED/ijKD8Offmv9niwv4nRRGHW6KAy/vzFJKp6x0NEpBJOlXPSUtMQ7JnB5alQ8Y2FoVIqOLhEpKgjD5eORDvNZHAmnaJZw4ymL1NRzUFvHwSxLCa3WZLP0xRK3uCE5yQd52SEoyA9FYapjbuV+cD6GSkr0IbX1HFTXctDXL4FAqFn0GrOZQKMxYmpKAT5fg75+MXrn452jucEO+bleF07RzPO0hU8aGnmoruVgeEQKlcoAo524xdODgdjdO5GZEYSSwjCcLgpz+IsqPdGHSk/0wYF9/qS6hoPaBi6GR6SYU1rnd+bm9OgfkIDJVqKzS4DeATHJyQxGzn5nvAM4RYPWIRlpauahqoaFrh4R5HID9HqTzde6uNAQHrodGemBKMwPxbfOxWy4i6g0I4gqzQjC9Sf+pKKKhZY2Szyj0y3+zAajGWKxFs1tfExMK9DZLcJgYRj5/pvOCuotLZo/3Jwi1bVsNLXwwReo7cYtNBqFAH8PHNjvh8K8MPzFdxI2/IVz4UgEdeFIBH59ZZw8q2Gjo0sENsc63tHpzOBw1JBImBgelqC7R0QK88Nw6WjEhj8Hr8qWFM3NChapbeCivoGLqRkFNBrbcQtgybckJ/kiNzsEBXkhKE4L3FQXy/ffjKVSkn1JTT0XtfUc9PaLIRJpF73GbCZQq42YmFSAJ9Cgp89Sz5aXE4KjOVsv3tlSoqlo4ZOmZj6qa9kYHJZBqdIvypw/j7s7Hbt3eSEnKwRFBWE4W+L4ccurkrnXl8rc64sD+/1JdQ0bdY2WrlDlknjHON+C0NcvBpOlRFePCL39YpK6fydKMsM37flZypYQTVXrLOnokqKxWYTuXjEkUi0MerPNti8XFxrCQrchLdUSt3zn4u4tczGUZwVR5VlB+PLRLKl8xkZLKx9TMwro9V/npggh0BsIRGItmpp5GJ+Qo32fDwaGJSQrIwxpiZt/s2DTi+b3N8ZJVTUTre1iCAQa6PS2uydpNAr+fu44sN8fBbmhyMkORkaSz6a/AGzxxtFI6o2jkfjFp6OkupaDzm4hOFzVopIhs9nSgsDmqCCWaDE8JsfwiAozheHkYvnmjnc2rWjuPuOQ2gbL1urklAJqtdFu3OK1wxVJiT7IzQ5GQV4YSjM2V9zyqvzxO/FUyl4/UlvPQW09F30DEkgktuOdyUklhIIp9A9K0dsvJrnZITiSFbQpz+OmE011h5A0NvFQXcfBwKAUijm93VZjd3c6YnZ5ITsjGIX5obhwZHPfIV+F3P1+VO5+Pxzc70+qqtloaOJZ6u/Ui0tyTCYz5AoDenpFmGUp0dkjQt+AmGRnBCMrxXdTnddNJZp//3iUVNex0dklhFiis1uyz3ChISxkG9JSA1CYF4rvvuHMPbyIY7kh1LHcEHx+d5pU1rDR2i7A9Mzcolq8hXhHKNSgoZGH8XE5untEGC4II9/eRLHhphDNp3emSU09B00tfLA5Kuh0treQaTQKfr4LcUsIsrOCkbV3c90F15q3TkVTb52Kxs8+GiE1dZZ4h8tb3IJgNhNotUYwWUqIxFoMDknR1SsmBbkhm+JpvqFFc6+GQ+obeait52B8Ug612n7J/vbtLkhO9EVudjDyc0M37Xp7vfjx+3uofSl+pLaOg+paFgaGZJAtaUEwmy0t16PjcvD4avT2idHbLyG52cEoy9y4539Diqa2S0Qam3ioqeOgf1ACuUIPo8H2FrKbGx1RkduQmRaA0uIoXDrqrNxdLfIP+lP5B/2RsGc7eVbLQVuHGOPjCmi0i0tyjEYzpDIduntEmJmdQ1evEINDUpKRHojM5I33pN9wovnFp6Okpp6Lzi4BhEItdHrbpS8MBoWQ4G1IPeiHzDRfZKYHIWPv1sterwcXy2OosFA3knowEPWNArS2CTDDVC7agCEE0OlNEAg1qG/gYmJCgc4eIYbyQsm3L2yseGfDiOaL+zOktp6LxhYemCwltFrbrcY0ioKPrxsO7PNDfk4o0g/7ovCws5V3rclKCaOyUoCUvYFkfwoP1fUcdHeLrFquLS0IJszMWiymBoek6OkTk/zcUJwv3RhVBQ4vmgf1XFI/Xyc2Oi5ftmR/+3YXJO3xQXZWMAryQnA0xymW9SYtwZtKS/BGyl5fUlfPRW0jFwODErst1yMjMnC5KvT2idHfLyY52SEoSXfsPJnDiuZZG4+0tAlR38hD74AYcpnFIsnWUszVlYbIiG1IP+yP/JxgfOu843RPLsVoMFrFXpZpAC8wQNfrYevRajLbbmN43RSnBVLFaYH4In4bqannorVdhIlJpc0WBIlUh84uEWZm5/M7/SHkcKofcvc75maBw4mmtnOWdHRJ0NgsRHevFCKxzn6rMZ1CYIA7Dh3wQU5mAA4d8EXBYce1JOoc5hBb0wFWJBqdzmbOyWQyobGHSbL3O+ZW7uUTsVR4mBvZm7QTdQ1CdPVIwOaorVsQ9Cbw+GpIZFqMjknR1uGLngw+ObDfBzkO9tkcSjQf3RwhdQ08tHaIwWKrl2019vVxw/59/sjJCkJmWgCK0x1/KXYoIZT63IVl9YFWbIBuw8uZTqfDUQWzQO6BCCr3QARS9vJJS5sQDU18dPWIIBBYt1xrNSbMMlUQinQYGVUgc8Qfs0wteeuk45h9OIRoHjXySH0DFw2NXAyPyqBUGmE02S592b7NBQl7vJGTHYKN6NfFcGFg6QGvSDSurgCNZvVz+guM0x2J/INBVP7BIBzcH0Bq67moa+BiYEiCuTkblrpKA0bHFOALtBgeVWJ8QkNysoMdop/ptYqmuV9KGpp4qK1no6dfbHHZN9iLW+iIityOnMxg5OeF4i2nM+SG5auW6xQ/Ul3LRmMzHxNTi1uuCeZbriVatHcKMT07h+4+EQaGwkhmWiDSEl9fBfprE81/XJsgNXUctHUIweOrodUa7cYtwYGeOJwagPzcUPzoXacH8Wbh+ZbrmnoO2toFYLFVi5bklpZrE7hcNaRSHcbG5ejuFaE/K5AkxHkga9/6b1Ovu2j+cH2QtHfL0dIqxNTMnF2XfYoCvL3dcCDFD3k5oZZt5EPOAUWbke+/GUslJfqQ/Xv9UNvARXePCCKxnRaEKQX4Ag0GBsQ4fMgXM0wNuXxifeOddRNNRbOAVFVPo6GZj7GJOczNGWEy2i592ebJwJ54b+RmhyAvJwQnC0KdYtnk5Ozzo3L2+WFfih+pqeOgvpGHoRGpVcv1gsXU4LAMLI4KQyMKjE9oSW52MAoPr4/v3JqLpm1IShqa+Kip46CnTwSJRAu9nbjFxYWGqIjtyMq0NIO9c8oZt2w1yrODqfLs4PkhWRanoKnppS3XlqlvEokOHV1izDJV8/FOKPmT99Y+R7emovn9jSlSU89GW7sQXK4KWjsl+wsjKQ6nBqAgJxQZ6UE4nODtFMwW5s1jkdSbxyLxy8/GSG29Jfa1tFxbxzscrhoSKRvj43L09IpJfl4o3j29diPi10Q0typZpLaei6YWPianFFCpDXbjlp073bB/rx/yc4ORnRXisNauTl4PP3w7jkpO8iH7m3iWeKdXBIlEt+g1iy2m1BgYkqC3T0zyckJwqnD1l/arKprKVgFpaOKhvpGLoWGppWTfTumLp4clbsnJCkZeTsiGsHZ18nrIO+BP5R3wx4JfQX0jD0PDUqiXTn0zmaFQWCx1WWwVevvF834Fwas6MnHVRPPT3w+TmnoOevosZnN2W40ZNERFbkdWRjAKckPw7pnXN5LCycbieF4IdTwvBJ/fmyHVtWw0NHEww1RZT30zmCEUaaBo02NqWoGePhEG8sPIj95ZnXTFNxbNx7enSG0dBy3tArA5KrulL3QaBT8/N+xP8UFpcRQyM4KQ/hoTVE42Lm+djKJ279pBYmPc0dQiQk+/zKrlmhBAqzWBxbZYTI2NK+anIITi7W+4wfTKornzjEPqGjiWbO6kHEqV7bgFAHbudMW+vX5IT/XB4UM+OFvqOHVETjYm6cm+VHqyL+4lTJKePiXqGnjo6RdBJrNuuVarjBifkIPPV2NgUIKefhHJy371VMZLi6a6Q0jqG7mob+RhcEgKmVxnN27x8KAjLtYbuVkhyMsNwdliZ9wil+tt5qZeCAWrmjVCAIlMh0cNPLIVPZUB4GRhDHWyELib4m/J7zRZLHW12sUlOUajGTK5Hr39YjDZSvT1i9E/KCG52SHIfckRIi8lmp99PEJq6rjo6RVCKNLaLdl3cbGM0stKD0J+XsiGHEmx2rQNycijJ7No6xSsyjh0CwSTkwp88vkohGINee81jix83ZwqDKVOFYbio9tTpKaOg5ZWAaZn52AyLrGY0hMIhVo0y/mYmp5DT58Y/bmh5Idvr3z1syLRfHZ3htTUcdDazgeTrYJGY9utkkaj4O/vjsOHAlCQG4r0tCBkJjvjlo9vTZGKZyw0t/Kt1t4rhsBG8xogEmvxpJKJiUkFevtEJCvNG+ePbN3l7/tndlF74rzJgRR/1NRz0NEpAI9vY+qb1mSxmBJpMToqQ0+fiOTnrqwQeFnR3K/lWPItzTyMTSigVBpgMtkuffHyckVKsi/yc0OQnRn81ZjurcyNp2OksVmGxmYexsYVUNu52ayEbZ4MeHu5YmbJz81mS9vwwJAEbK4SfX07MTahJP/1jw9u2fOfkeRDZST5IDnJhzQ0+qGmwTIyUaGwbrl+3mJqcFD6VX5nuZYTm6Kp6xaR+kZLvqV/UAKZVGe31djdnY643TuRmxOC3OyQDWOOsNb8r593kep6PvoHLH5gJpO9uI+BpAQfJCX6LPt+x/NCqeELcuLpyUBXj2jxmn2+rEQk0qJZYcAsU4XJaS0pLQ7HpU1uRr4cCy3XKXv9SE09Bw1NPIyN2453pDI9evos8c5CficvO8TmyERq6fr6l5+NkZp6Drp7ROALNHbdKhkMy0iKrIwgFOSG4oMLzrgFAK48mCGV1Ww0NHHB5qjt56voFCIidqAgPwRlheE4v0LnyZsVTPKkkoW6ei4mp+dsvjedTmHHdhfEx3mjqCAMRQVhzgpxAL+/MUlq6jhobuVbTblegEaj4OZGR3CQBw7u90dBXiiWjoj/SjRXHsyQ6jouWtv4mGUp7Zbs0yjAz88dhw4GoCAvFJlpQZvO4PpVqOsWkaeVLNTUzQ+6teP2SVGAj7cbMtKDUFoU/sr9QT//eJQ8fcZES6sAUpnO6veWblAa/P3dcWi/P0qKwvDDt529SE39EtLcykdtAxcdnUIIl0y5XoBOp+DpwUBU5A6kpwUiPycEbx63xDsUIQR/9+99pKKSheExGebmDHZL9ndsd8XeZB/k5YYgJzMYR7K25jbnUn752RiprGaho1MIsURrt/vU3Z2OhHgflBWHoyAvFCXfcKRHZauAVFWzUVXNxsCQZJEZ+QI0GgUPdwYiI7YhJysExUVhOFfiXEI/beaT+kYuaustFlNLp1wDlhscg06Dl5cL9sR7o6w4HEX5gaAeNXDIP/5bDzo7hdDa2UJ2c7OMpMjPCUFuTggubgIT69XgViWbVFQx0djMx/TsnN2lLJ1GISxsG/JzQ1FSGIbLq9yq/emdaVJZzUJdAxcstsrq9xQF0Oe//IR4bxQVhKO4IAzZ+5wrhOtPmKS2nov6Ji7GJxQ2J3tTlMVT73BqAD54ZzcYRqMZKpXRZo8Lg0FDSLAnMjOCUJgbiu9c2lj2oWtF84CUVFQyUV3PxeC8MYS9GTjeO91w+FAASkvCkbVGpUPvnI6mYmO9SFKCNx49nUFPrxRK1dfFjITMB7tSHdo7hWCyVBgalmK4MIxs9e90oeX6t1fHSU0dF81tfLBttFzr9WZo1Ebo9Cb7W84+3pYvuzA/DBnpgcjZt/lnKa6E316dIBXPWOjoEIIv1MwvxayfLq6uNOzetQNlpZEoyg9b8ynIGUm+VEaSLyLDXUlDkwj1zUKMjMqs/MX0ejM4HBWeypgYG5djYFBKiovCcCJ/Y7n6rDbfvRRL7Yn3IftS/FBdy0FHlxCyJbEimf+PXdFEhG/HxXMxeN+ZzQcAPG7gkccVTDQ08TA+KbdbmEqjKAQFeyArPQD5OQH4wdt71/X8vXE8noqO2kEOHAhCRRUbDc088PnqRa8xmQmUKgOGR6TgC9QYHJFgcEhCCgvCkLaFm/8Wpr75eLsRudzyVLYFYyHPvPTr37nTFdHRXmt8mBuDf/pwkDyr5aC3TwS5Qm8z4AaAHTtccGi/P0pLwnEgxQulma8n9ktPDqHSk4H4WG+SnOSLymcsdHYLrXM7RrNlSnMLHzOzSgwMS1FaFE7WsutxIxARvh3+fu52f2/3SUNRFBgMa3O6rcSnd6dJZRULLe0CcDgqu2M9XFxoiNnl9dWumKMYgeTs96Ny9vshaY83qXjGRk0dG5PTc4uekGYzgU5nwixzzlJCPyZD/4CYlBSFb+jBS98EGo0CjW7/ozOMRpPNNTkhBCaj0cY/2fxUtPBIRSUb9fMZZPs5FwoB/m7IygxCSUEovn/ZMY3Xz5aGU2FhHiQh3gsV1Wy0tAmsSugXXF76BiRgc1UYHJZicEhM/vzbSQ75mdYSk8kEYqvciRCYTCYw9DodzDbc6M1mE3Q666TZZqa5n0samoSoqeeht08KidR+24OnJwNJCTtRXBCMzIxAHMt1bOectEQ/Ki3RD5GR7iRu9zbU1vExPKqA3mDt8iIUalHfyMXUlAI9fWJSmB+E989uncSoXqeFyWS99Wwym6DX659bnq1WtfoG5eObw6SqhoeOLjGYbEv5i73yoYhwTxTkBaMgJwiXHciYeyWcLtpFhYd4kuQEX9TU89DQJABzSW5nYfDS1Ixl0OzomBSDgxJSkBeMY3lbON4hlo/OcHVzA41Gs+pwotHocHNzew1Htr7UdvLJk0om6hv5GBm1dKA+33O+AEUBvr7uyM4IRklRKH7w1sa98x5KCKIOJQQhIcGf7Evh42kVG+0dAqusuMlkhlyhR9+ADDy+FmMTKkxMasiPv5W4YT/7SnBzcwOdbm0sT6PT4OrqCgaDQbc5woGiKNAZDjFUYM348PNxUlXNQke3EAKhFgaD7UDf3Z2O5ERflJdFIDc7BEXr5OS41mTu9aMy9/ohYY8PeVbDRlU1ByNjMqtZmXq9GVyeBnI5D9MzSgyPyUlZcQTObNJOXBqdAYpmRxN0umOM2lhv7lZzSEUVC43NPExNW6YR2zMxjAjfjsL8UJQUhOHiJp0MfSw3hDqWG4LfJ06Symds1DdxweMtzu2YzQQqtaX3hC/UYHhEhv5BCSnMD91yie8tJZqWQQmpqGKjdr78RS63jCS0hbe3GzLSAnGkJAJphwO3RNLvg/MxVNzunSQ5yRtPK9k2cztGo8UOtr1TCBZbZTHmy/Inh1N9kZa4NaoKtoxoPvxiiNTWC9DeIQJPYL/Pxc2Njj1x3igrjUB+TgiOZG2tXMVCbich3odUVrNRU8vBxJRiSS2WJbfDYikhkc7ndgb9wC0zkNNFm/Np/DybXjQP69nkwaNptHWIMTk1B7XaCJMdf4OQEE8U5IWitDAcb5107C3kteZsSTh1tiQcv/psjDydr+Re2rdjmm+1HhmTgy/QYHJKhdExJfnPf7S5czubWjT/+tshUlnNQm+fGDK5fYvcnV6uSD3oj7LSCGSmBzvNQJ7jB2/HUXFxO0lykh8qn7HQNyBZVD6/kNsRS3RobhOAyVJhYEhCSovC8c4mLcfZlKL54sEMqahiobXNMllLp7cd6Lu60hC72xvlpeHIywnBsdytsSZ/WRZ67ZMSfEhltaU7dZapXPQas5lAqzVhenYOIokWo+My9PaLSVlJ+KYzWdlUoqnrEpHHFUzUNXIxOiqDUmmA0U7LcVCgJ/JyQlBWHI73zm5dv7CX4c3jkdSuXTtIcpIvnlay0NYugGLOuhxnwYScy1VjeFSKwSEp+bMPEjbNOd40ovn5J6OkqpqFrl4RRCKd3ZzLtm0uOLDfD0dLI5CVEWzTbcSJfdITfaj0RB8kxPuQ6lo2KqpYGBqVLTHls+R2+AIN5I08zMzMYWBIQsqKI3BxE7jjbHjR3KxkkaeVLLS0WlqO7fW5uLjQEB3lhdLiMBTmh+J04eZMzK0X5dlBVHl2EJISfMjjihnUN/LAF9iekzkxpYBQpMXomBz9gxJSUhSOvAMb92bFWKif2Yif4Fefj5EbtycxMCiFQmE/58KgU0hO9Mb7byfgj53ToVeV987uoqQyNekfkFiJZgGjkXzlK0YIQXTUDuQd8FvnI109NvSTxtfHDTu2u8JoMsNosi0YwLJcUKoMEIpt2/U4eXV+9tEIeVzBglBkvyJ+wZji4D4/HCuPwgfnN3Y3sN3OzY3ApaORlJeXG4mP90ZFFRPDI3IYDLZKugmYLBW+vD6BqZk5cqQ4YsvnYb4ptypZ5OGTWbS2CzAzOwedzvZNy9WFhl3RXigttjjgHN8EXgQb+kkDfL22Tk7wIU+fWbZDBQKNVVyj05kxPTMHkViLsXE5+gbEpKwkYtMUX64XTf0S8vgpE7V1HAyPyaBQ6O06Vfr7uSMrMwhHyyI3/NPleTa8aBZ453Q0FRPjRVLmt0PbuwRQq42LdtAWtkN7+8TgcFQYHJahryB0U22HriW//mKcPK1iortXDB5fDaORWJUiURTg6emC5ESfr6rC8w9uLkvcTSMaAMja60tl7fVFwh5vUl3HQUUVC+MTCqtSd4PBsh1a38DF5JQcvf1iUl4agUubtIr5m/KgjkvuP5r5auaLvVErDIalKrykMBwlRWE4u0mdPDeVaBY4kR9KncgPxe8TfcnjilnUN3AhlugWPXXMZgK1xoDJhe3QcYt4jpREIG+T3RlflfZhOXn8dBbVdRwMDUsglxtgMluXIllG27siPTUAx4/twg8ux27q87cpRbPAB+djqKgoT7IndhuqavjoG5BalbqbTARyuR49vSKw2UoMDEnQVxRBXtWYfLPw+xuT5EkFE13dInB4Kvv+1G50xMV6obgwGEX54SjP2fz5r00tGgAoSg2milKDkbBnnDQ2i1FZzcbM7NwS50nLWDkeXwN5HReTU3PoGxCT8rIInC3enEsMezxt5pP7D2fR1MrD5JQCmmWrwrehMC8EhbmBiI/bhvRkx7CuWms2vWgWuHwilrp8Iha/vjL+lVOmXG5ryWaZBCwUaTAyKkNPj5gcKY3YEuNE/vnXg6TiGQsDg1JIZTqbg6gWci6pBwJw4lgU0lIDkJG8+c/N82wZ0Szw/TdjqbjYnWT/Xj88rmCib0AMvX7xRoHJRCCV6tDZJQKLNb9kKw4nS4f7bBa+eDBDHjycRUe3cN4U0Y4/tQsNMTE7UV4ageKCUBzJ3pqjVracaACgMDWAKkwNQNJ8bqeiigUuT23lFK/Tm8DmqiGVcTA+KUdfv4SUl0U4jIPmN6WmU0gePJpFfSMP4xP2TRFpNAoB/u7IywlBeVkktrpt7ZYUzQIXyiOoC+UR+PePRsijCiZaWvlQqgxWSzaV2oDRMTmEQi2GRqTo7hGT8rJwpK3B2Iz14v/73TBZaCoTibV2l2IeHgykJPvi5PFoZGcGITtl4xZarhZbWjQL/Mn7e6g98T6kZj8Hj58wMTQitcrtmEwEYsnX810GBsUoK40g37m4sea7XH/KJPcfzlqMMVhz0C1jihgZsR1lJeEoLQzHycLN8XRdDZyimac0M5AqzQxEcoIPeVLFwrNqtqUchyzeZdPpTGCzlZBINRiblKOnT0yOHonEsTWeP/NNaeqTkPuPZlBTz8HYuHx+vL2dmaA+bshKD8axo5H47ga7KawHTtEs4fKJKGrXLi+yL9kXDx/Poq1LCI16sRG8yUygUhkxMiqDgK/B8IgUPT0i8lc/Wt9ZNCvll5+NkicVTPT2SyAQaux6JSzMBD1xLBL5OaHId06EtglDp9PBbLauDDabTdBpbfdHbHYyknyojCQfREW4kaRGL1RWcTAxpbTaKDAaCUQSHVrbBZidVaKvX0xKikPwnYuOkRi98XSKPHzMRnunEDNMld2ZoDQaheAgDxTlB6O4MARvn9qcu4QrxZ4Butlkgl6nB8OgNwBmgFpyLk1GMzTqrTU1YCnnymKo4GA3Eh+7HVXVfDQ0W0ZUPH+XJsRiKMFkKSGWajE8JkFHp4DkZHojIc4dhxLXt6Ska3iCsLh6NDYrUN8kwPjknGVit52l2LZtLji03wdlJSFIPeCHonRn/Z1Gq7fRYkJgJgQGowEMV1dXi2/tklM1NaPE7QdsGE00crp46/aeZKWEUVkpYUhMDCCphwR49ISF7h4xdEumAH/lATaqgECgw9CIFNkZvtAatpHsfevXQ1JZK0FNrRBDo0oIhFq7SzFLzsULx45EID83CEdztlblgz3uVs+Sx0+5GB5VLPkNBTqNBldXFzBcXF1A0SirJjSRWIvHT9mYmVGjp19OigvCtrQJReGhYKrwUDCSE/1JVTUbjyuZmJmZs1qymUwEEokOXT0GsDkaTM0aMH1US94+ubaON48bueTWnUk0tvDAYmvseiVQFBAY4IGi/DCUH4nA5eNb94b4PC2DElL1jI2aeg6GR2QQia1DE4qigcFwAcMyMcD6vBmNBEKRFgqFpRy8u0eEroIw8uP3HXPa13pxqjCUOlUYiv9I9iUPnzBR28DB3NziJZt5fsnGZmsgk7MxOaVEd4+YnDgWhYJDq9/09vc/7yeVz1gYGpFBJtfBbCZ2BlG54MA+X5w5sQuZ6UFId5oiAgB+/eU4eVrBRP+gBDyexq5PHqj5sZq+Ph7YE+eN6Zk5m7VYGq0RTJZluM/YhALtXUJSWhSGd09vba+w71zaTcXH7ySph/xx5+40evrFVifaZCaYmzN85QE2OCxFZ2E4+T++uzrzXT65M03uP5xGd494vhLZuikMsAT6UZE7cOp4FEqKwnAky7G3x9eLGxUs8ugJE+2dAjBZSmg0dioiKAo7trsgKnIHgoM9QRFC8KxNQOqbeHhayUL/oAQajfWsTYqynPwd210QFbUD6alBKC8Lx4l8Z9Lr5lMWeVLFwtMqJjgclc27PI1Gwc2NjpBgT6SlBuL40Ui88YpNbzWdQnL77jTqm3iYmpZDrba/FPP2dkNOVjBOHY/G+05TRABAVZuQPKmYRWMzDxOTCsgVeptP54WKiIR4H5SVhiMvOxgl6UEU9fyd6VYli9TWc1FVw8bUtGJRIePzb8Rg0ODj44YzJ6Lx07/JcH4R8/zyszFy/9EMmlr4UKkMVr//+sbjipiYHcjPCcHJ47uQs2/lVcL/8ptB8rSKhcEhy0xQW+UvgKXPJTHBB6dPRiM3Oxi5+505l45hmWUSQh0HQyNSiMT2N0pcXGiIityBovxQFBWE4Vzp1xsllK3H+ad3pkllNQt1DTxweSqbjywXBg1Hj0Tiyw8Lt/yX8TxVrQJSXc/BnXtTGB1T2FwuWcbNU/D3dUNKij+OHYnED99ePjdS1SYkv/toGJ3zlch6vXlRtcLX7w2EBHviWHkUjpSE43TR5m8KWwm//nKcPK1kor9fCp5AvWzOyt/fHVnpwSgvi8C3L1gbgtisCHjndDQVF+tN0tOC8LSCieY2AaQy3aIx0YRg0R/9H//UTTRaI/JyQrb0F1WcHkgVpwdid7QHqahio6ZeCJFYY5XbMRgI+EIt5I1c6PUmREVuJ8sZsA+PSPGkggmV2nbOBQB27LDkXE4ejcCPP0jZst/B89yqYpOHj2fQ1mGZaGCvqY6iKHjtcMGBfX4oL4tERloQsu2sAOyW0aQneVPpSd7YE+dNYnbN4svr4xAIbZvtNfZJyPiUHJ2dQrR3CdHaISBHSiI2nQvJy/Ct83uoyHB3cvhQMB48ZqKlXQCdbnFuxzJF2QihSGs1+2Upao0Jc0q93ZxLXOxOnDgWibSDXjhZ5KwXq+kQksdPmWiYj1uW21V0d6cjPs4b5aURFlP8zOWnHLyw9qzocADFYivJ/UcMQGj7NYQQGI0EYqkOPIEas7NK9PaJ0VkYRv7i25t7EvByFKVHUUXpQGKiL6mq4eDBoxmMT8iXPHUs4rG1w/k8hNgOVAMCPFBWHI7j5ZE4X7bxzcVXg3/6cJA8q2FjeNSSb7H4G9gbb78dhXmhKCkKw4UjKzt/KyrYdHNjgGZj2u1XzP/KUgVsBo+vhkyuw8SUAh2dInK0LGLTDvhZCUeygqkjWcGICN9GPv1sFN194iUCeLVT4+ZKR05mEH74vWQc3gIzQV/E729MkkdPZtHXLwGXv3zc4udrqeQ+Wh5pM25ZjtWpcl5yXAvLjpmZOYhFWoyNy9DaLiC5WT64dGzrFgMe2OePmloOevolS+58r2YKTGfQEBTkueUFc7eaQx48mkFrhyXforbTgUrN51tS9vri2JFIZGUEIfsVJlOvUDS214JWP1yy7DCZCBRzegwOS8HlqtHTy0d7p4icPhmHnC24BerqSoeLC83m72wtH14EBYC+3Apgk3OvZoI8q+GjvVM2H7foYbbhywZYBhDH7vZCeWkk8nNDUP4N/A3WvJ9mwdFSJNZCPqcHk63GyLgK3cUR5E/e29olOU5enX/69QB5UjGDsXEFJFKD3biFTqcQErwNhfmhKC9dnaFS69aEZp7veuTxtZAreJicUqK9U0jKy5xFg05Wzse3psiDx7Po6ROBy1NDrzfBbGNgAY1GwcfbDelpgTh2JBLff3P1WjTWvXNzYTrW5JQcQqEGw6MytLYJyNGySBzJ3lwDTZ2sHvfruOT+wxm0tvExy1JCpbLtJ01RgKeHC/bu9cWJ8ihkZQQhd5Wnrn0z0VDzx7JwSEsOzdOTAQ93BuQKvU2jCrlCh4FBAzgcFfoGJGhpDyFHyyI2tMvLq0F9dSqdLKahR0IePplBXQMXE5NyyOV6mOzkW1xdaYjZtRNHSsNRlB+Go2vk27AqTxrKzpceGrIN5WUR0GlNqKnjYGpmzqaDv0ikhWLOMhyou0eEI6UR5AdvbaVdNoKNOcBxbfnX/xgilVXs+ToxjV0/aTqdQnCQJwryLHHLG8fWtvv0m4nmBTs+2zwZ2Jfsh8QEH2RlBuP+w0nUN/IhEusWPVq/6j/hqCCV6TA+KUdLm4AcPxqJiytMOG10XmX3bLPy6d1pcu/hDHr6xODxVNDpbNtM0WgUdu50RdohS9X4et1oV+VJYytbDVj2xV1daUhL9KbSEr0REkQjB/ftxLNaEdo6hVAqbRjzqQyYmFRAINBgZFSK5lY+OV4eieK0wC0hnq3Mo3oeufdwBs2tPMwul2+BpfRlT7wXjpaFo7goel2nRa/uRsDSz7dESUVpEVRRWgQO7OeRljYhHjyZxcCAZFG//dfxjh79AxKwOSr090vQWhBK/uqPHdMiyck3o6lfQh4+nkVtPceSb5Hp7MYtltH2O1BSFIqMw964fGL90xZruntmb8FRmhlMlWYGY1+KH6msZuHJUyaYLCWMi8ZfAHqDGUKRFnKFAFMzCnR2icjRIxHYaK6WTuzz098Pk6eVTAyOyCASaWA0EJstDzQahYAAdxTkhOLY0cjXmqZ4rWaBC/32nxwMIA+fMFHXwIVYol0c75gJtFojWGwVJFIdxiZkaG7lkxNHo3CmeOu2IGx0vrg/Q+7cn0Z3nwh8/nJGIBS8vFxw6EAATh6PQkZqIFJfc9mQQzhsvntmFxUX600yMwJx/8EM2juFUC1xtVyId8bG5RAINBgclqKphU9OHo1C7sGt65Kz0XjSxCf37k+jsZUPJlM5bzhvp2R/vvv0xLEo5GWHOIzjp0OIBgAykn2ojGQfJCf4kvomHu4/msHwsBR6g43ZMTI9lP1isNkq9PaJUFIUTn7y/SSHOKFObNM6JCP3H02juoaDySkFZDK9zfmdgGXgbWTEDpSXRKC0OBzH89fPN24lOIxoFljofNy/z49UVLHwpIIJNkdlc9yfQKiBXKHH5PQc2jqF5Hh5pNM8wgH52Ucj5HEFE0PDUghFmmVdc/z83JGXFYwTx6Px9knHLK9yONEscKYojDpTFIaPDgWSB49nUNvAnbeEtY53mCwlJFItxsZkaGzmkdPHox3u7rQV+fLRLLl9bwrdPWLw+OplDQx3bHfBwQMBOHkiGpmHAx263WFFoiG2KuIALPzUbDYv8g947l/a3AlZSvuwhBxOsN2P/f65XVRszA6SkRaI+49m0NklgmbJhGZCLJawo+My8PhqDA5JUd/EJSeORSJnn2OsgwGAmG3fYS1retvn+PnX2Pz5qhzZ6vK0mUfu3re48swylVCpDXZbjd3c6IiL3YmTRyORnxeCosP26w+b+0QkM+X1f58rEo1Go4V5iXAIAJPRiKZeDtGoDTAaDVZfoMlkhlZj21fgeSqqJvEP/9xGDh3wQ3FhGNKTFz8lsvf7U9n7/bErypU0NHvjSSUHk1NKGI3WLv5SmQ49fSIwWXPo6hYiP8ePZKZ5oSjj9Tv5q9QqGI3WnnJmkxlazfITGnQ6aw8BAgKDXr9qx/dNqWiaItV1ItQ2CDA1PbdsvoVOpxAa4oHCvGAU5QcjPs4LqQnWgmnqZZOaOi7aO0XYm+yLzBT/9fgoy7LiJrTlfrd8Ccjy98L2IS4RibRobuOho0uA5jYejpREkB+9t9/qBJ4tjaUiwreT/Sm+eFbDw7NaPvgCjZWfsl5vhkBoye9MTsvR3L4dgyNK8ifvH3q9wln2VLzIJMD2zxyh/KauY4LU1AtQ1yjB2MQcxGI9DEb7cYu3tysy0/xx9EgY9iZ5IyvF2nCyc5hHGpp5eFLBxNCIDFqtCUGB7uvyeV7EikTj7uEBGm1xxyEFgEGnI2tfGFXXLSAMFxerkkM6nQYPd49l3/twYgh1zYVJdFoz+HINJFIdJiaVaGkXk1PHd+Fi+eLAPjUhmEpNCMa7Z/bgP65PkHsPZtDQzMOcQm9VkqPVmsBiayCR6DE7q8XAkJacOhGFY7mvJ7/juc0TDIb1KafRaXB7wXlyc3ez+hlFUXBxdV2143sVrjycJtduTqK3TwqhSGe3ToyiLLWI+/f54/TJaGSmBSE9yXY1+xf3J8jd+5Po6haCw1NBozFhxw5XMBgua/55VsKKRMPhaqzshwCAmhcSjU4HRVmP61AoDODyXrw8o82XSD+fi+Hz1RgalqC+gUtOnYhBSYZ1mfd3LuymEuK9SU5LMO7cn0Z3j8hqvDkhBCq1EeOTSohEsxgclqGxRUhOHYuy+6WtFTQazXKelkBRNNDpttugv36N7UOlvaaeguoOIbl1dwoNjVzMzCqhUhvt5ltcXemIjfHCyeNRKMoPQ+Fh2ybwj+o55Pb9STS3cMFizWFO+ZxdLPn6envdvFA0v7kyQW7dnbI5euCrNYOdFQKPr8bt+9Pw8nIl31th55wlF2OGTK5D/4AYLLYSXT1C1BaEkxPlu5CevHjDIDvFj8pO8cO+vX6kqpqFuw9mMD0zt2SLGjAazRBLdZjrFWOGqURnlxDHyyMdpOV6Y7UG/O3/7iUVVSxMTikglS4Tt9AohIZsQ2lxOI4eicTpItu+33VdQnLvwSRq6tmYmbF4lNmz23UElhXNFw9myadfjqF/QAK93vpJY12gufh/tToT+gbEuHpjAju8XMmbL9HnsKjXRsHH9KwCLa08HCmNIv/pe9aFm2WZQVRZZhBSDwaSh09mUfGMBZFIuyTesbRcCwQayOV6TE0r0NzCJ6dORr+yGflq4QixyYv48Itxcu/BDAZHJBAK7fe3UJSlZD8nMxhnTkXjvTP2c2d/+9MuUvlsFmMTMkgkWhjtxEKOhF3RNPVLyN0H0xgckkCjNVoJwsODDl8/S2CWs8+P+sTHjTCWOK0QAmi1JnR2ixD0cAZB/iCFaS93cS5c6DyeClKpFuMTUjQ2s8nJ4zH44Lx1/8TF8gjqYnkEfnd9kty8bRlypFJZl+RoNEbMzCohEeswPCpDfQOXnD8TY3fpsLY4dufmjQomuXVnGh1dQvB4amjt+IlRFODhzkBKii/OntyF7MwQpCfZzrf89PcD5NGTGQwNi+cTnrZjIUfErmhaWvjo6RFBqTRYCSY0dBtOn4jG2VO7vvrZm5di4eJKx937UxAIv77DEwKo1AZ094jQkrANhWmRr3SgCxc6k6WERKLFyKgMNbVscvpkDM6VWgvx2xdiqLjYnaSmjoU796cxOCRf1DW68J4KpR4jozLweGr0D0rQUBhO/vpP19cH2SIYx1NNXZeY3Lw9ibpGLpgsJeaUBrsXNoNBISZ6J06diEJJYTiK0mzffP5wY4zcuT+Jvn4R+Hz7AnRkbIqmuV9COrqEEC5Z3gBAbIwX3nkrHkt7WwpTA6jC1AAEBXqQz66MYWb267iCEIDNUaGrV4qGHibJ2f/q3ZhmM4FSZcDYuAw8ngp9AyI8q2GSMyd3W20W5O73o3L3+yEhzpPUNQjxpIqHWaZ1vGMwmiGWajHXbcDM7BzaOgXkxNGoVXUw2Wj83c/6yNMqFiYm5JAuk2+h0SgE+LshPzcIp0/E4GK57dKX21Wz5ObtCbR18MHhWhrMNppYFrApGhZbhZFRGVTqxTNWoqN24PIbcVaCeZ6//nEKZTKaye8+HgFfoP7qRGu0RjCZKkzPqJCz/8UH5u5Oh6eHCzRaI7Ra06J17sJmgVyhw+CQGGyOEl3dAjzLjyCnju9CRvLiqucL5XHUhfI4XMmYIXcfzuBZLQdSqc7qPS0WUxrIFTyMjctR18Al58/uwtnirTPE9bdXJ8jte1MYHLLMb9HrTXbiFsDLyxXpqYE4Xh6GvcnbkXvA+mZY0cIjN26NobGJCzZHuXhHbAk0GgVPTwZcXeiYU+phMCxeGTjKEtamaNhcJWQK/aI7sqsrDfFx3ijIC33hm2ZkBKG5XQCZXAftfMkLIYBUrgeLrbb+BzZOhpeXG8rLohAX64OaWiaaW3lQqxe3Ry9sFojFWszN6TE9O4fWNh6OHom2uVnw5oko6s0TUfjV52Pk1t0ptLTxodFYO/mr1QZMzxghFmkxMipFXR2PnD0djbw1moLgCIHvnWo2uXFrEm0dy8ctgKVkPznZB+dOxyA3KwQZNmZ3NvWJyZ37E3hWw8L0tHxZ135Lz4wrUg8FoaQwAjOzCnz6xbCVaBylZsimaCQSvdUUtJ073RAfuxO5K5jwXJ4VTD2pYJLuHtFXogEAjdoIicS6HMTWGzIYFMLDduD//NF+Ki87lDQ0cXD73gR6ekVWO3lf74qpIZfrMDEpQ30Tm5w+sRsfnLdeYv3grTgqOdGX1DVycevOFAaHJVYlOYRY4p2hERk4XDW6+0Q4UhpO/usP16bl+nUJp7FXQm7cnkRNHeeFcQudTiEqyjK780hJhF3fhr//eQ95UjGNsXEZxMvsiH3lUZbih3OnYpGVGYrsFD/qf/68h9Dp1m/tIJqxLRqNxgjTklozD3c6fH1XXsYQ4OcBF8bi3TS9wQyV2nrr2vYFQ2HhxOUeCKByDwTg0MFAUlXNxJ37k5ictB3YazRGsNgLmwVSVFTNkKOlIXj37OJ+m9wDflTuAT8c2OdPHj2dxYNHM+Bw1VYlOQaDGWKJFh1dQkzPzqGlTUBOHY/Cty+sZsv169k9+/uf95MnlUyMTygscYud3AhFWaaDlRSG4czJXThbYl1R0T7EJo0tEjx8MovhEQmEQjUMBrLs0yphjy9On9yN/LwwFBz6WoCW791B1mI2sCkaNzea1WgNg8EMtdp6jqQ9bAV6NBoFFxdbJ8P2CVp6ussyQ6iyzBBkpgWTxxWzePR0ChyO9XhDs5lApTZgYsKyK9bXL0R9k4C8cT4BxUs2C47lBlPHcoORlR5Ebt2bRlU1y8ol56t4h2d5ko2MylBdyyGXzu/GyYJvPqh3vXfPfndjgty8/XzcYtsHmaKAbdtdkJ4aiPOnY/DdN2zfKP5wY4jcujuJgX4Z+CL7LQCAZexkdPROnDy2C6UlkTiStfFaOGyKZscOVzCWlHXI5DpMTilW9KaNfRIyOi5fVMIPWMTotf2b1w+dKYmkzpRE4vOcMHLvwSSqqpmQSJcmMi1dnnNzOoyO6cHna9A/IEV1YQQ5fWI3Di9x8bx8Ioq6fCIKP/9klFy/NYnWdoHNJ5labcT0zBxEIi2GR2WoruOQC2dikJWy8mGzr4v7dVxy7cYkWtv5y/a3AICbKw0Je3xw/swu5OeGInOv9ee7V8MiN29NoLGVDR5PDfUypTR0OoWwsB0oL43E0bJonC7euH52NkUTFbkD27YxQFFfuzDpdGb0D0rw04+GyZ+9n7DsB25u5aG3T2Q1Wt17pyvCw7et0qEDb53cRb11chd+fWWE3LozgcZmLlQqvdVTwmgkkEh16O4RYmZ2Dk0tXBwrjyb/6XvW+ZgfvRtPJSf6kOo6Lm7fm8LomMxqi5oQgjmlHkPDUku80yvCsSOR5Cffc8yW66Z+Kbl5awLPajlgsVRQKPV2L24ajUJ4+DacOh6NY0ciUZJuHbfUdAjIzdvjqG1gg8Wag2Ju+R2xAH8PFBVE4NTJGLxxdOMP97IpmuBAD0RH7QCLrfrqwjebCWZnlbhxcxI7trkQe2v63345Qa5enwSbq1p0F2PQKQQHeWD3rtUTzQLff3MPtTfJnzS3cHDzzgQ6u63nWxJCoNObwBeoIZNrMTEpQ10jh5w9uRvfWrJZUJAaQBWkBiD1oD95+JiJB49nwBdorLaoF3buOjr1mJ6eQ1MLj5w7HYN3TjnOhfEPHw6QR0+YGBuXW/pb7MYtgK+PGwrzw3DuzC5csDGKsG1YSu7cm0DlMyampuTL1ohRFAUfH8u0sbOnY/HBhc1jM2xTNAWpAVRDWjDpH5AselrodCb09Uvw4W+HIBRpyV/+IHnRifhfv+gnN25PYWRMZrX7Fhzsif37fFCcsTYXVFaKH5WV4ocDB4JITS0Tt+9NYHhEarXEIs9b4EqZGBmRorKaSc6f2Y2zJYsrC04WhFInC0LxaVYQuXl7CjX1HKhUS+Mdy/txeWrIFXqMjslRU8slx8uDcbZ0ZX4Fa7Fz9vHtaXL91gT6BiQQLxe3wGJUf+hgAC6ei8EfXbZ9cf/Th33k4aMpjM7XiNmbB0NRwPZtrjh0MBDnzuzGn7znmE/fb4LdMpqDB/wRH+8Nqey5XAssScqhYSl27HBBQrw3WRh/fruKTW7fn8bwqNRKMAw6hfhYb2SkvVzX3avsKBUdDqSKDgciPS2EPH46hfsPp8BiKa3GYC9sFkxOySAQqNHXJ0RVNZO8cSEeuQcWl4C8cyqaSojzJgX5Ibh6YwKdXSLbmw8qA6am5iAUatDTJ0B1HYe8eWkPsva+KL+zetfV1Ydj5O4DFjq6pS+MW1xcaIiP24kLZ2JQVBBmM265U80kv/p1HwaHxBCJNdDr7fTLAHB3ZyAp2Q/nz8QiLzsMWSmvaq013wuw9G84iPzsiuZYbjA1NaMgbLYKk1OKRbVkBqMZNDoFv+e2oD086fD0ZNjs+4iL9ca507tw+mVHdX+DG/DxvFDqeF4osjOCye17E3hWy4ZYbF0FYBlxqMPwqAEqtQFhoduReyDA6v1SE7yp1ARv7Ev2J5XVLNy8O4XJSYXV5oPRZIZcocfQsAEcrhoDQwqcOr6L/NkHy8WB3/xJ0zooJVdvTqCyahZsrnZ+B9B+MjEsdBtOHIvEifIolGXZ78ufmJSjvpH9AvFRiI3ZiTOndqO0JHrR9vGq4iCJmmVbAw7s88Oh/f4QCDRQzH3di75jhwt2Re1AznOJziOZwdTtOG8yMCBdFE94ejKwN9kXK+2neZ7VOEdvnthNhYe5ksKCUNx/wER9IwdzSlubBWbMzRkgk1knX5+nINWfKkj1R1pqILn7YBoPH89CLNFaVyoYCcQSHdo7RZiaUaKhkUf2JvtamSBaePGpsXWXJQC4PDX++TeD5P7DGYxNLMQt9sQCeHu7IT8nBOfPxqyoHcKgM0Ft85gtCeiICC8cK4tAQV4wzh9ZrbjFdp7GQTSzvGiMRgL5nN4qLvD3c8eeeG+r1ycm+MLTkwmZ/OsLT6czYU658vzOWpBzIILKORCBg/tDSWsHHzdujKG1g7eoWgGwP/3AFguWuh/nhJJrNyZQ38SzymMttEZwuWpUSdlo6xRAq7VVqLiSP2r9Go3GiOo6LprbBBCJtDAYbNeJAYCHBwMH9/nj0sXd+OFLjKSw9XY0GoWQkG0oL43C8aPROFP8enuR1ptlRcPnazDLVEK7ZCcqwN8DCXt8rF4fGbEdgYEeEAg1XwnNZCIQ8NW4/phJLrzkkNDVXsOmJfpSaYm+iN/tTT79YhjXb41Dq/36LkpRL5+Zf+9MNLUn3ps0NHFx7eYEenolMJms8zsqtQFqrdG+FdML1EqI9YGZzQRSqQ4UhWVLX2J378SFszEoLQp/6XySreW2qysdBTnh+NU/5K+RWDZoTAMAY+MyyGSLBzB5eDAQGbEdR22MlA4K8EDc7p2YmJBjTvn1hcMXajA4IsWF8oiXO7o1eh6XZYVQ9Y0cwlhS3/QyT5rnSU/0ptITvXFgnz95UsHEzTuTmGUqFy/ZADvecN8M+3ELEBzkiRNHo3DqRDSOLBO3vOj9l0KnU/D1tTb6WHMcZH1mvwltUEqGR2VQLul69Pd1Q1zsTpv/JiPZh6rc40Nq6jmLlmQikRbDI1I097FJZsrKnWDW8hwxGLRVr1wpOhxAFR0OQEZaILl2YwyVNRzIZOu/NN2x3QV52SF441IsXqbFfKVQgJU70er/hQ0Y0wgEaoyNy6zW6X7+HkiIt16aLRC32ws7vVwX9efr9SZwOGrMMlXITFmlI3dgzpaEU8FBdJKV4Yd7D3lobOHb9lhYZdzd6Ejc44UL56Lxk+9b+8Y5WR3simZ8UgGRRLe4p8aFhtCQbbi4TGwSHOyJ3bt3gs1WQT2fGCWwLNHGxudW8dAdm8y9IVTm3hAcPBhCGpsFuHJtAgODkjVxWKHTKURH7cC5M9HIzfBBea7TBH4tsSua0VEZVEt2vTw9GdjmScftSjbx93O3GZgJBBp4bWOA4UIDnrM8Ewg1GJtQoG2QTdKSts4wpuyUACo7JQAH9weQ+49ncfvuFLhc1RLxUHZ9zZaDoiybMkfLI3H2VDSO5Wy8iuGNiE3RPGnizcczi0WjVBlQVc1BV7fYEhPYwGA0QSbXQ7Xk32o0BjDZavB4GiBplY5+A1GSHkiVpAciLyuYXLs5iadVTMzNLZyjl3/8eG5jIDcrBG+9GYvLxxxzJMVmxaZoxsYk4PHVVvkZS7WwFtIXJABt7eiYzQBfoMbQqBSnihf/zmC03oolZgKjYe2CaIPB2mWHEGLToHw1OVcaTkWGuZG8bH9cvTmN1nYRzGYz9LrlDdAXzoWLCw1JCd64dC4aedlBSN/7artiK8XWd0CANT1PBr3B+nrA2n83K8VKNI09LDI0IoZiTmdz/b1QGv8qiMQWu6SOYQ5JTbA0b7UOsonJaLQxGHptT5LRYABZ8lfXQzQAkJoYQKUmBmD3Lk9S1yTA4JDcIuJlMBqNiAjzxKnj4SgrCcbR3Jh1ebrYu3Gt6Xdj672JZUqFI2AlGsUcMD6pglq1+rs9SqURLI4eKu3X33d6Uhh1lTFrlbqjaJRNs/DVwmLYvvivUtTa/s2llGVHU2XZ0WjpF5CMvcvXa5UUhiNlrz/OlqzvUozuYrtpcE2/G1vvTQF0Bn3N/ubLYHV0QpEBXK4GujXYIjWZCERCPWZnNMCB5w6CYV3oudYXMIPBsEoFUBQF+jqKZoEXCQYAsvev7TLMHi42nPopYE3Pk4uLi/X1AAoMumMM7rM6Co3WiPDwbXD3WH1Vm4wm+Pm6WSVM7V4Na1g3YW+3yhlRL8HOCVnT82TvzR2kjsZKNH90OY76o8txa/LHajtZhAJB3qGN2x/uxMm6Pu/yD20dp0onmxfHmJLjxMkGwikaJ05eEqdonDh5SZyiceLkJXGKxomTl8QpGidOXhKnaJw4eUmconHi5CVxisaJk5fEKRonTl4Sp2icOHlJnKJx4uQlcYrGiZOXxCkaJ05eEqdonDh5SZyiceLkJXGKxomTl8QpGidOXhKnaJw4eUmconHi5CVxisaJk5fEKRonTl4Sp2icOHlJXrtoWvpZRK1Rw0wWTyggZhO0avWa/V21Wm1l5K7VmcBmS9Haz3KUSXWvleY+JpmeFlv93GQ2Q6Vaw+9GpQQxL7keiBk6rcbOv1hfHMMc1ybUus9Y1GiMuP+YBQ5PjbcuScj3Lu/bsuaGv7vWTz79YgwdXdaiodEo0GhreWpszdyk1mSK3Kvw2kWTsTecun2PS2jU4oceRaPBw9Nzzf6up6enlZ+z2UwwN6dHc4sQE1NK1DeJyLfeTUJRmvUk681KTYeA/OGTQVRUzUIs1kJvsDbCp0DBw8NjzY7Bc9s2UDRrQ3z3NfybL8NrF83rZOmojQX0BhM4HCVu3J5ER5cQp0/EkP/3v6ZteuH8939qJzdujYPJmoNWa7R/Z6eoLe0Uv2VFU1IYgakpOe49noJcpvtqEvUChFhGHo6NS/GLX/eipo5F3n0rAT98J3HTXS4ffjFCPvpkEIPDEqjVhkXDiZ+HRqPg6+OOI6VRuHBmbUzyNwJbVjTZ+/2p7H8rxOf3IskfPhlEQxMXOp313dVksizZOrsEmJyW4/HTWfKtdxNxtjRyw4vn7jMW+d3HA2hs5kCh0MNgMNt8HUUB2zxdcDgtCB+8k4R3Tu/e8J/9m7BlRbPAWydjqLdOxuCff9NHPv5sCKOjUpsXj8FohkikxdPKGfQNivCkIpJ88F4y0pN9N9wF1NgrIp9+MYyHT6YhFGig1dkey0dRlhmf8XE+ePdyAn7yR1t3Y+R5trxoFvjJ91KozMPB5PrNcdy4Mw4eX2W1TCGEQKc3gcmcw6dXRtDcxsP5M7Hkv/3ZwQ1zMf3PX3STK1dGMT2rgFptsBu30OkUQkO248yJGLz5RgIy9268m8Na4RTNc+QcCKByDgSguDiCfPzpECqqZqFUGaziHbOZQK02YGhYgn9jdqGqhknefycRH5yPc9gL66Pb4+QPHw+ip0cIpWr5uGXnTjfk54bh/XcScbrIOYBrKU7R2OBkQTh1siAcv706Sj76ZBAdXQLo9Saru7LRaIZcrkNLCxdj41I8ejxDPngvCUdzQx3mQnvayCW/+3gA1XUsyGS6ZeMWd3cG9u/zx/vvJOP7b8Y7zGdwNJyiWYbvXoqnvnspHn/7v7vIZ58PY3pGAaPJbCUevcEMPl+N+w8n0dMnxNPyaHLudCRyD4a91gvvv/xNM7lzfxIcrgo6ncnmKHuKAhgMGmKid+LNi/H4739xyCmWF+AUzQr4b396kMrJDCWffzmMew+nIZFobMQ7ljKcySk5/uOjQdTWs3D2VCT56z/LWNeLsH2QTSqrebh+expj4zKo1dbLywXodAqBAZ44eiQa77yVgIJDL54y7cQpmhVTlBZEFaUF4VppNPnokwHUNnCg0RhtxjtKpR79g2LMMBVfVRVcPrFrzS/IKw+myG//0IPOLjFUKiOMRttLMRqNwo7trsjMCMH77ybijaPRTrG8BE7RvCQXy6Ooi+VR+NlHg+STz4fQPyC2E+8QSKV61NazMTQiweOn0+T9d5JQlBa06hfos3YB+eSzQTypmIFEorNZ+gLMl6K40ZGU6Id3307Aj99PcorlFXCK5hX58ftJVFpqMLl9bwJXb4yCzVbCaLQR7+gtJTnXb02gvVOAM6d2k7/9L4dX7WJdSenLQtwSFrodZ0/vxhsX9yAtwccpmFfEKZpvQEayL5WR7Iv8vDDy2efDeFIxC5lcazPeWSjJ+fmvelBTyyLvXN7zjUpyVlr6QqdT8PPzQGF+GN57OwlHcxxnZ2+j4rCiIYTYDWAdjaPZodTR7FB8cmeC/OGTQbS08KDTm6yOf6Ekp6OTj8lp2SuV5Ky09IVGo7DN0wUHDwbiW+8k4v1zsRtGLCYTsbnT5yg4rGjkch16ewV4VM8mR3Nf79btSnn39G7q3dO78Q+/7CWffjGI8Qk5DAbrJZvBaIZQqMXTqhn0DQrxuCKSvPdWErL3+9v9nE39YvLp50O4/2gKIqH2BaUvdMTGeuOtS3vwVz/avyHO3QJPmrikvYMPlcpg9TvKQT6Jw4pGozGiqpqFqWkFGk7sJn+zinHAWvOXP9xHHdjnRa7fmsSjp2wIBWoYjEs7EQl0OhOYTCU+uzKKljY+LpyLI3/94wNWn/Pvf9FDvrgygunZOajVertxC51OQ1CAO8rLIvD+e/uQs8++CB2N9mEpuXNvAjfvjmNmZs7mKsNRHj4OKxpLHGDEyKgMv+D0oqaeTd64EI8fv78xSvOPZEdTR7Kjcf3JFPn8yzFU17CgVOmtYo/nS3L+9aedqKiYIe+/n4Rvn4+jPr5tWe51dwtt/tsF6HQK3jvdkJUZgvOnI/DeueQNcY4W+OVnw+TzKyPoHxBBpTbCZLJTtbDOx2UPyhHWjn/3s27yq9/0gS+wLpJcwMWFBh8fd2SkBeHtNxJx8WiUo5zDFfHh58Pkk89H0N0rgE5nHe8s4OpKh6+vG3Zsd4VUqoVCoYd+mbjFzZWOvcl++NZ7SfjBWwkb6pxcfzxLPvl8CI3NbMwpDXbjMzqdgr+fB95/Jwl/91evvxnQIUQDAP/y6z5y5dooRkal0Gitk4aAZQni6kpHSPA2lJVE4c2L8ShI3VhZ7L/5t07y2ZcjmGXOwWCwzu8A842RFGVXWAtxy67onTh/Zjf+n/+8cZauAPCsjU+u3RjD44oZ8PiWEh9b0GgUPDwYSIj3xcVzsfjPP3CM1gSHEQ0A1HcJyY07E7j/aAps9pzNpCEA0Gg0eHjQEROzE+dOx+K/b6DSfACobOGRz6+O4uGTKUglWrt32KVQAOgMGgIC3FFWEoV330pE0eHVT5auJX/3793k2o0xTE7JbVZUAJabgpsrHWHh23GsLBoXzsUh90CAw3xOhxLNAneesciX10bwrIYFiVRrtxyEwaBhxw4XpOwNwOWL8fj+5T0Oc2JXwpcPp8nHnw6hoYkDtcZ+rgWwLFG8trsiNS0I77+dhLfWoSxnNfnt1VHyxZURdPUKoFTa/qwLSVh/P3dkZ4fh8qU9OFvseK0JDimaBX7z5Si5cm0EXd1CKOf0MNm8K1FwYdDg5++OnKxQXL4UjzPFG6sV+V//o5988tkQRsdkVtXINBoFNzc6Evb44p03E/Dn39lYQf6dZyzy+ZfDqK1nQybTQq+3H7ds3+6Cg/sDcPlSAr77huO2Jji0aBb4u591k6vzj3StxgizjWOm0Si4utIQHrYD5WVRuHQhfkNtuTb2iMiNO+O4dXcCXK4KBoMZLi6W0pdTx2PwxqV4ZCRtnO7J2k4huXVnDA8eT4PNUc7fDKxfR6NRcHdnYPfunTh7ajf+x587fmvChhANADxr55NrN8bx+Ok0eHzVMvGOJXjcE+eDC2dj8Zd/vLGSew/r2eSTz4bQ1sFH6qFgvPdWAo7nb4zk7gL/+GEvuXptDGMT9lsTFjZ1QkO3o7QoEhfPx6F4DYpZ14INI5oFrj+ZIZ9/OYz6Rg7kcr39eIdOw05vV+xL8ce5kxH44/esk4ZOVo/OIS7p7pfj6o0JtHfwoVQZ7H43LgwafHzckJERgnffTMD5IxsrfbDhRLPAv388SK5cG8XAgNhmHz8wH++4UPD3d0deVijevpy04e7aG4EbTyfI1etjqG/iQyJ5QdyyzQXJSX64dCF+w7YmbFjRAEBtJ5c8eDyNew9mMMucg1Zru6XXkgSkITx8B8qPROLcmd3IP7B1rGbXippOLrn/YBp37k2C/VVLtfXraBQFN3c6oiK249jRKJw6sQt5B0I27Pnf0KJZ4MbjEXL7/iyq67gQibR2k4Y0GgVPTwbi47xw5kQ0igtDkJnieFuajk5DD5PU1nNx++4MRkblUC+Tb3F1oSMo0B1ZmcE4dyoaF4467q7YStkUolng99eHybUbk2jr5EOhWCbeYdDg7eOK1H0BuHh+Nz64uDHq2RyBj24MkS9vTKCtQwCFwn7cwmDQ4O3thtSDAbh4NmZTneNNJZoF/uU3feTajTEMj0qhshvvzN8FgzxRXBiBy5f2oCTDuWSzx5MmLrl+YwxPqmYgFGrslr7QaRQ8t7kgMcEXF87E4j99P2XTndNNKRoAaOgWkVt3x3Hv4RTYHKXdVmBLnsBSx3X6xG6cOhGDtERnK/ACbUNScv/RFG7cGsMsc26Z0hfLeYyM8MLRI1E4fzYO2Sl+m/I8blrRLHCrcppcuTqM+kY+JFIdDHqTzWFRdDoN27e7YG+SH964GI8fvbt5lhOvyi8/GyZffDmKvn6h3ZL9Bb/nAD93ZGeH4q03EnGqMHxTn7tNLxoAaB9ik44uKW7enUFXlwByhd5uz4arCw0+vh7ITA/G5YvxuLgF7Y2uP5klX1wdRkMjB3K5zm5rAoNBw04vV6Ts9cWZU1H48ftbIxe2JUTzPH//ix5y/eYYJibkUL0oWx2yHaXFkbh0IR5FhzdWC8KrUNXKIzduT1hK9nn2XTlpNArbtrkgPs4Hp0/sQnFBMDJTNu4W8suy5UQDANUdAnLz1jgeVUyDy1UtE+9YWhBid3vj3Knd+OsN1oLwMlhK9kcxOaV4YdwSHrYdZcVRuHAuFvlb0JVzS4pmgZuVTPLl1RHUNbAhkdrva2HQadjh5YL9ewPwxqU9m8oc/LdXx8iVL4fR2bN8yb6LCx0Bfh5IzwjG5Yt7cL5sY1WSryZbWjQL/OKzIfLltTH0D4gwN2e7F5+iKLi6UPDz90R2VgguX9yDMw7Y67FSblcxyZfXRuenCdgvfVm4YezbG4CL5+Lww3c2Vkv1WuAUzTytAxLy4PEU7tyfwNS0Amq17SXKQgtCRPgOHD0SjfNnYh2qq/BF1HQIyN37k7j/aBJsznJLU0v1xO5d3jh5bBf+75+kbpjPuNY4RbOEihYeuXZjDBVVs+AL1DbncAILF5UL9sT54Py5OPzlDxw/ifePH/aSq9fHlp0mQFGAmxsDoSHbUJAXhksX4lGWuXWC/JXgFI0drjyYJleujaC5lbvsMKSFFoRD+wPx5qU9+NZ5x3Oy/OjmOLlybRSt7TwolcuU7LvQ4OfrjtTUYLx5MX7DtVSvF07RvICf/mGQXL0+iuFhCeaU9uIdS37HP8ATBbnheOuNPQ4xDe1eDYtcvzmGqhoWxCINdHo7pS90y+iNpEQ/nD+7G3/+7b2v/dgdGadoVkBjr2g+DpjCLHMOarXRfguCGx3RUV4oKQpFeVkYjubErPsF+KRxmlTXC3D7ziRYbCU0GtsDaRe6XKMjvXD0SDTOndmNjOTNWfqymjhF8xI8qOOQazdGUF3LhlCkhlZr785tye/siduJSxf34CffWz+/rr//91Zy+z4TIyOyZZO3bm50hARtQ052GC5eiMOJPGdz3kpxiuYV+OjWOLl6fQztnXzIZLply+N9fNyQdsgSI7x9eu2eOl/cmyRfXB1FYwsHc3PLxy0+Pm44uD8Qb1yI31DTBBwFp2i+Af/4q15ybb4kZ06pX6Ykh4bgoG0omTeQWM3dqMeNXHLj5hiePpuFQKC2X7I/32q8J94XZ07F4C9/uLEMRxwJp2i+IbVdAnLrzgQePZ0Gh62Cepn4wd2djphdO3H65G6cPLYLaYmvbsnU3C8hj55Ov7Bkn0ZRcPdgIDLC4vpy/lwc8jZQXskRcYpmlbj9jEmuXhtFXQMHYskyTVp0Cjt2uGLvvLnEq7Qg/PKzYXLl6ih6++yX7AOWuCUo0BOZmSG4dD7eId0qNyJO0awyv7kyQq7dHEN3jxAyuc6u1aylBcEdWekheONiPC6toAXh2uMZ8uX1UdQ3siGXLV+y773TFfv3BeDi+Xh8z4HdKjciTtGsEf/XP7eQu/enMTOrXMZiytKCEBZqqRo+fzYWxenWhnkVzTxy6+4EHj/92mXffsk+AzG7vHD6RCz+x184vlvlRsQpmjXkdsUoefSUh2e1LHB5KqjVtkf+LeRLYndbpiD89Z9aWhDahiTkaeUsrt18Uck+4OHBQFjodmRnBeDMyRicKlz//NBWwSmadWBhWdXUzIVEqoXeTmaeQadh+w4X7E8JQMpef/QPitDVtfwUNFdXOgL9PZCWFoyL53bjjWNOsaw1TtGsIz//eIh8eWMUQ0MSyBXLxzuubgwY9Ebo7JXsz7caJyX54cLZOPzJe05Pg/XCKZp1prlfRO4/nMa9h1OYmVVAqbQ9eNYeC6POd8fsxNEj0Th1IgbpG2iawGbAKZrXxOMGLrl2cwzVtUzwBWpoNLbjnQUoCnB3t5Ts52aH4eL5OBzNef1FoVsRp2heM5/dmyRXr4+irZ1vt+XaxYUGfz8PpB4KwsXzcXjnlDNueZ04ReMg/POHveTG7XGMjkmhmLNsUS+U7Cfs8cHZUzH4yR85S18cAadoHIjHDVPkwcMZVFZzIJboEODvgaL8UJw8EYmyrK3nv+aoOEXjgFx9OEqGRmRI2OONN445s/mOxv8PUHqhp8ZlPHYAAAAASUVORK5CYII=" alt="Pierre Tutor logo" /><div><h1>Pierre Tutor</h1><p>Bite-sized Python practice from known ideas to new ideas</p></div></div><div class="top-actions"><span>Dark theme</span><label class="switch"><input id="themeToggle" type="checkbox"><span class="slider"></span></label></div></header>
+<div class="app" id="app"><aside class="panel sidebar"><div class="section-title">Navigation</div><button class="nav-row about" onclick="selectAbout()"><span class="dot"></span><span class="nav-main">About this page<span class="nav-small">Purpose and feedback</span></span></button><div id="navUnits"></div><div class="progress-box"><div class="progress-line"><strong>Progress</strong><strong id="progressText">0%</strong></div><div class="bar"><div class="fill" id="progressFill"></div></div><p class="note" id="progressNote">Complete concepts as you build the course.</p></div></aside><main class="panel concept" id="conceptPanel"></main><section class="panel right" id="rightPanel"><div class="right-head"><strong id="rightTitle">Practice</strong><span class="status" id="pyStatus">Loading Python...</span></div><div class="right-body"><div class="stepbar" id="stepBar"></div><div id="stageContent"></div><div class="toast" id="toast">Saved.</div></div></section></div>
+<script>
+const GOOGLE_FORM_URL = "https://forms.gle/REPLACE_WITH_YOUR_FORM_LINK";
+const concepts = [{"unit": "Unit 1: Basics", "foundation": "Foundation 1: Number Operations", "id": "num1", "title": "Concept 1: Arithmetic Operators", "shortTitle": "Arithmetic operators", "known": "You already know operations from arithmetic: add, subtract, multiply, and divide.", "new": "Python uses symbols for the same ideas, but multiplication and division use keyboard-friendly operators.", "description": "Arithmetic operators are symbols that tell Python to perform a calculation. The most common ones are addition, subtraction, multiplication, and division.", "math": "7 + 3 = 10\n7 - 3 = 4\n7 \u00d7 3 = 21\n7 \u00f7 2 = 3.5", "python": "print(7 + 3)\nprint(7 - 3)\nprint(7 * 3)\nprint(7 / 2)", "details": "<table><tr><th>Math</th><th>Python</th><th>Meaning</th></tr><tr><td>+</td><td><code>+</code></td><td>Addition</td></tr><tr><td>-</td><td><code>-</code></td><td>Subtraction</td></tr><tr><td>\u00d7</td><td><code>*</code></td><td>Multiplication</td></tr><tr><td>\u00f7</td><td><code>/</code></td><td>Division</td></tr></table>", "starter": "print(8 ___ 2)\nprint(8 ___ 2)\nprint(8 ___ 2)\nprint(8 ___ 2)", "qs": [["Which Python operator means multiplication?", ["x", "*", "\u00d7", "^"], 1], ["Which Python operator means division?", ["/", "\u00f7", "//", "%"], 0], ["What does 9 - 4 evaluate to?", ["5", "13", "36", "2.25"], 0], ["Which expression evaluates to 24?", ["6 + 4", "6 - 4", "6 * 4", "6 / 4"], 2], ["What does 12 / 3 evaluate to in Python?", ["4.0", "4 only", "9", "36"], 0], ["Which operator should replace the blank in 10 ___ 3 to get 13?", ["+", "-", "*", "/"], 0], ["Which expression uses only arithmetic operators?", ["print(5)", "5 + 2 * 3", "name = 'Ada'", "if x > 0"], 1], ["Which expression evaluates to 0?", ["5 - 5", "5 + 5", "5 * 5", "5 / 5"], 0], ["What does 3 * 4 + 1 evaluate to?", ["13", "15", "16", "12"], 0]]}, {"unit": "Unit 1: Basics", "foundation": "Foundation 1: Number Operations", "id": "num2", "title": "Concept 2: Floor Division & Power", "shortTitle": "Floor division & power", "known": "You already know grouping and exponents: 17 items can make groups of 5, and 2 to the fourth power is 16.", "new": "Python has special operators for whole-number division and powers.", "description": "Floor division gives the whole-number quotient. The power operator raises one number to another power.", "math": "17 \u00f7 5 = 3 whole groups, with some left over\n2\u2074 = 16", "python": "print(17 // 5)\nprint(2 ** 4)", "details": "<table><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr><tr><td><code>//</code></td><td>Floor division</td><td><code>17 // 5</code> gives <code>3</code></td></tr><tr><td><code>**</code></td><td>Power</td><td><code>2 ** 4</code> gives <code>16</code></td></tr></table>", "starter": "print(17 ___ 5)  # 3\nprint(2 ___ 4)   # 16\nprint(10 ___ 3)  # 3", "qs": [["Which operator means floor division?", ["/", "//", "%", "**"], 1], ["Which operator means power?", ["^", "**", "//", "*"], 1], ["What is 14 // 4?", ["2", "3", "3.5", "4"], 1], ["What is 3 ** 2?", ["5", "6", "9", "8"], 2], ["Which expression gives whole hours from total_minutes?", ["total_minutes / 60", "total_minutes // 60", "total_minutes ** 60", "60 // total_minutes"], 1], ["What does 25 // 10 evaluate to?", ["2", "2.5", "5", "15"], 0], ["Which expression gives 81?", ["9 * 2", "9 ** 2", "9 // 2", "9 + 2"], 1], ["Which one is useful for counting complete groups?", ["/", "//", "**", "+"], 1], ["What is 2 ** 5?", ["10", "25", "32", "7"], 2]]}, {"unit": "Unit 1: Basics", "foundation": "Foundation 1: Number Operations", "id": "num3", "title": "Concept 3: Remainder", "shortTitle": "Remainder", "known": "When you divide objects into groups, sometimes there are leftovers.", "new": "Python uses the remainder operator to find the leftover amount after division.", "description": "The remainder operator, also called modulo, tells you what is left after making equal groups.", "math": "17 divided by 5 gives 3 groups with 2 left over.", "python": "print(17 % 5)\nprint(10 % 2)\nprint(11 % 2)", "details": "<p>The operator <code>%</code> is useful for checking divisibility, even/odd numbers, cycles, and leftovers.</p><table><tr><th>Expression</th><th>Value</th></tr><tr><td><code>17 % 5</code></td><td><code>2</code></td></tr><tr><td><code>10 % 2</code></td><td><code>0</code></td></tr><tr><td><code>11 % 2</code></td><td><code>1</code></td></tr></table>", "starter": "print(17 ___ 5)  # 2\nprint(10 ___ 2)  # 0\nprint(11 ___ 2)  # 1", "qs": [["Which operator gives the remainder?", ["//", "/", "%", "**"], 2], ["What is 17 % 5?", ["2", "3", "5", "12"], 0], ["What does 10 % 2 evaluate to?", ["0", "1", "2", "5"], 0], ["If n % 2 is 0, n is...", ["odd", "even", "always negative", "a string"], 1], ["What is 14 % 4?", ["2", "3", "4", "0"], 0], ["Which expression finds leftovers after forming groups of 6?", ["items // 6", "items % 6", "items ** 6", "items / 6"], 1], ["What is 25 % 10?", ["2", "5", "10", "15"], 1], ["Which expression is useful to alternate every other item?", ["i % 2", "i ** 2", "i // 2 only", "i + 2"], 0], ["What is 9 % 3?", ["0", "1", "3", "6"], 0]]}, {"unit": "Unit 1: Basics", "foundation": "Foundation 1: Number Operations", "id": "num4", "title": "Concept 4: Operator Precedence & Evaluations", "shortTitle": "Precedence & evaluations", "known": "In math, multiplication usually happens before addition unless parentheses say otherwise.", "new": "Python follows a similar order and evaluates expressions step by step.", "description": "Operator precedence is the order Python follows in an expression. Evaluation is the process of reducing an expression to a value.", "math": "2 + 3 \u00d7 4 = 14\n(2 + 3) \u00d7 4 = 20", "python": "print(2 + 3 * 4)\nprint((2 + 3) * 4)", "details": "<table><tr><th>Order</th><th>Operation</th></tr><tr><td>1</td><td>Parentheses</td></tr><tr><td>2</td><td>Powers <code>**</code></td></tr><tr><td>3</td><td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td></tr><tr><td>4</td><td><code>+</code>, <code>-</code></td></tr></table><p>Python evaluates the expression, then uses the final value.</p>", "starter": "print(2 + 3 * 4)      # 14\nprint((2 + 3) * 4)    # 20\nprint(___)            # make this 50", "qs": [["In 2 + 3 * 4, what happens first?", ["2 + 3", "3 * 4", "print", "nothing"], 1], ["What is 2 + 3 * 4?", ["20", "14", "24", "9"], 1], ["What changes the order most clearly?", ["spaces", "parentheses", "comments", "variable names"], 1], ["What is (2 + 3) * 4?", ["14", "20", "24", "9"], 1], ["Which operator has higher precedence than +?", ["*", "-", "+", "="], 0], ["What is 10 - 2 * 3?", ["24", "4", "30", "8"], 1], ["What is 2 ** 3 * 4?", ["4096", "32", "24", "512"], 1], ["In x = 4 + 5, what is evaluated first?", ["x", "4 + 5", "the equal sign", "nothing"], 1], ["Which expression equals 50?", ["5 + 5 * 9", "(5 + 5) * 9", "5 * (5 + 5)", "5 ** 2 + 5"], 2]]}, {"unit": "Unit 1: Basics", "foundation": "Foundation 1: Number Operations", "id": "num5", "title": "Concept 5: Built-in Number Functions", "shortTitle": "Built-in number functions", "known": "A calculator has buttons such as absolute value, rounding, and maximum/minimum.", "new": "Python has built-in functions that do common calculations for you.", "description": "A function call uses a name followed by parentheses. Values inside the parentheses are called arguments.", "math": "absolute value of -5 is 5\nmax(3, 9, 2) is 9\nround(3.14159, 2) is 3.14", "python": "print(abs(-5))\nprint(max(3, 9, 2))\nprint(round(3.14159, 2))", "details": "<table><tr><th>Function</th><th>Use</th></tr><tr><td><code>abs(x)</code></td><td>absolute value</td></tr><tr><td><code>round(x, n)</code></td><td>round to n decimals</td></tr><tr><td><code>min(...)</code></td><td>smallest value</td></tr><tr><td><code>max(...)</code></td><td>largest value</td></tr><tr><td><code>pow(a, b)</code></td><td>a to the b power</td></tr></table>", "starter": "print(abs(___))          # 5\nprint(max(3, ___, 2))   # 9\nprint(round(3.14159, ___))  # 3.14", "qs": [["Which function gives absolute value?", ["abs()", "max()", "min()", "round()"], 0], ["What does max(4, 9, 2) return?", ["2", "4", "9", "15"], 2], ["Which function rounds a number?", ["type()", "round()", "abs()", "print()"], 1], ["What is round(3.14159, 2)?", ["3", "3.1", "3.14", "3.141"], 2], ["Which function finds the smallest value?", ["max()", "min()", "small()", "least()"], 1], ["What does pow(2, 5) return?", ["7", "10", "25", "32"], 3], ["In abs(-5), -5 is called an...", ["argument", "operator", "library", "comment"], 0], ["Which call has two arguments?", ["abs(-3)", "round(3.14159, 2)", "max(1)", "print()"], 1], ["Which function can show output on the screen?", ["print()", "abs()", "max()", "round()"], 0]]}, {"unit": "Unit 1: Basics", "foundation": "Foundation 2: String Operations", "id": "str1", "title": "Concept 1: Types of Variables in Python", "shortTitle": "Types of variables in Python", "known": "You already sort things into categories: whole numbers, decimals, words, and true/false statements.", "new": "Python values also have types, such as int, float, str, and bool.", "description": "A type tells Python what kind of value it is working with. Different types can do different things.", "math": "age = 20, price = 4.99, name = Ada, ready = True", "python": "age = 20\nprice = 4.99\nname = \"Ada\"\nready = True\nprint(type(age))", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nage = 20\nprice = 4.99\nname = \"Ada\"\nready = True\nprint(type(age))", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 2: String Operations", "id": "str2", "title": "Concept 2: Strings", "shortTitle": "Strings", "known": "You already know text: names, words, sentences, labels, and messages.", "new": "Python stores text as a string, written inside quotes.", "description": "A string is a sequence of characters. You can use single or double quotes, but they must match.", "math": "A name such as Pierre is text, not a number.", "python": "name = \"Pierre\"\nmessage = \"Hello\"\nprint(message, name)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nname = \"Pierre\"\nmessage = \"Hello\"\nprint(message, name)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 2: String Operations", "id": "str3", "title": "Concept 3: String Operations", "shortTitle": "String operations", "known": "You already combine words to make phrases.", "new": "Python can join strings with + and repeat strings with *.", "description": "String operations use some familiar symbols, but the meaning depends on the value type.", "math": "\"Py\" + \"thon\" = \"Python\"", "python": "first = \"Py\"\nsecond = \"thon\"\nprint(first + second)\nprint(\"ha\" * 3)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nfirst = \"Py\"\nsecond = \"thon\"\nprint(first + second)\nprint(\"ha\" * 3)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 2: String Operations", "id": "str4", "title": "Concept 4: String Indexing and Slicing", "shortTitle": "String indexing and slicing", "known": "You already point to letters by position: first letter, second letter, last letter.", "new": "Python can access characters in a string by index. Indexing starts at 0.", "description": "Indexing gets one character. Slicing gets a smaller piece of a string.", "math": "In Python, the first letter of \"code\" has index 0.", "python": "word = \"code\"\nprint(word[0])\nprint(word[1])\nprint(word[1:3])", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nword = \"code\"\nprint(word[0])\nprint(word[1])\nprint(word[1:3])", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 2: String Operations", "id": "str5", "title": "Concept 5: Built-in String Functions", "shortTitle": "Built-in string functions", "known": "You already ask questions about text: How long is it? Is it lowercase? Can I make it uppercase?", "new": "Python has functions and methods that work with strings.", "description": "Some string tools are built-in functions, like len(). Others are string methods, like upper() and lower().", "math": "The length of \"code\" is 4.", "python": "word = \"code\"\nprint(len(word))\nprint(word.upper())\nprint(word.capitalize())", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nword = \"code\"\nprint(len(word))\nprint(word.upper())\nprint(word.capitalize())", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 3: Assignments", "id": "asg1", "title": "Concept 1: Variable Assignment", "shortTitle": "Variable assignment", "known": "In math, you may say let x = 5.", "new": "In Python, assignment stores a value in a name.", "description": "The equal sign in Python means assignment, not a permanent math equality.", "math": "Let x be 5.", "python": "x = 5\nprint(x)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nx = 5\nprint(x)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 3: Assignments", "id": "asg2", "title": "Concept 2: Execution & Assignment", "shortTitle": "Execution and assignment", "known": "You already follow written steps in order.", "new": "Python executes assignment statements from top to bottom.", "description": "To understand a program, trace each line and update the variables as you go.", "math": "If x is changed later, previous values do not automatically change.", "python": "x = 2\ny = x\nx = 5\nprint(x)\nprint(y)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nx = 2\ny = x\nx = 5\nprint(x)\nprint(y)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 3: Assignments", "id": "asg3", "title": "Concept 3: Simultaneous Assignment", "shortTitle": "Simultaneous assignment", "known": "You may assign several labels at once, like length and width.", "new": "Python can assign multiple values in one line.", "description": "The number of variables must match the number of values. This can also swap values.", "math": "Let x = 3 and y = 7.", "python": "x, y = 3, 7\nprint(x)\nprint(y)\nx, y = y, x\nprint(x)\nprint(y)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nx, y = 3, 7\nprint(x)\nprint(y)\nx, y = y, x\nprint(x)\nprint(y)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 3: Assignments", "id": "asg4", "title": "Concept 4: Print Function", "shortTitle": "Print function", "known": "You already show work on paper so someone can see your result.", "new": "Python uses print() to display information.", "description": "The print function shows values in the output area. It is useful for answers and for debugging.", "math": "Display the answer 42.", "python": "answer = 42\nprint(answer)\nprint(\"The answer is\", answer)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nanswer = 42\nprint(answer)\nprint(\"The answer is\", answer)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 4: Library Functions", "id": "lib1", "title": "Concept 1: Libraries and Functions", "shortTitle": "Libraries and functions", "known": "You already use tools, like calculators or formula sheets, instead of rebuilding everything.", "new": "Python libraries are collections of ready-made tools.", "description": "A library must usually be imported before you use its functions.", "math": "Use a library tool when Python does not have the function built in.", "python": "import math\nprint(math.sqrt(25))", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nimport math\nprint(math.sqrt(25))", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 4: Library Functions", "id": "lib2", "title": "Concept 2: Math Library", "shortTitle": "Math library", "known": "You already know scientific calculators have square root, sine, cosine, and pi.", "new": "Python\u2019s math library provides scientific math functions and constants.", "description": "Use import math, then call functions with math.function_name().", "math": "sqrt(25) = 5 and pi is about 3.14159.", "python": "import math\nprint(math.sqrt(25))\nprint(math.pi)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nimport math\nprint(math.sqrt(25))\nprint(math.pi)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 4: Library Functions", "id": "lib3", "title": "Concept 3: Operator Library", "shortTitle": "Operator library", "known": "You already know symbols like + and * perform operations.", "new": "The operator library gives function names for common operators.", "description": "This is useful when a program needs to pass an operation around as a function.", "math": "add(3, 4) means 3 + 4.", "python": "import operator\nprint(operator.add(3, 4))\nprint(operator.mul(3, 4))", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nimport operator\nprint(operator.add(3, 4))\nprint(operator.mul(3, 4))", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Foundation 4: Library Functions", "id": "lib4", "title": "Concept 4: Random Library", "shortTitle": "Random library", "known": "You already know random choices from dice, cards, or drawing names.", "new": "Python\u2019s random library can generate random numbers and choices.", "description": "Randomness is useful for games, simulations, and practice problems.", "math": "Roll a six-sided die.", "python": "import random\nroll = random.randint(1, 6)\nprint(roll)", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nimport random\nroll = random.randint(1, 6)\nprint(roll)", "qs": []}, {"unit": "Unit 1: Basics", "foundation": "Project 1: Scientific Calculator", "id": "proj1", "title": "Project 1: Scientific Calculator", "shortTitle": "Scientific calculator", "known": "You already know how to use a calculator to combine operations and functions.", "new": "Now you can build a small Python calculator that performs several scientific calculations.", "description": "This project combines number operations, built-in functions, variables, print(), and library functions.", "math": "Calculate square root, powers, and rounded results.", "python": "import math\n\nx = 25\nprint(math.sqrt(x))\nprint(2 ** 5)\nprint(round(math.pi, 3))", "details": "<p>This section is intentionally bite-sized. Students should connect the familiar idea to the Python version, then practice immediately.</p>", "starter": "# Fill in the blanks, then run the code\nimport math\n\nx = 25\nprint(math.sqrt(x))\nprint(2 ** 5)\nprint(round(math.pi, 3))", "qs": []}];
+let completed = new Set(JSON.parse(localStorage.getItem('ptCompletedV2') || '[]'));
+let currentMode = 'concept';
+let currentConcept = concepts[0];
+let stepIndex = 0;
+let answers = {};
+let pyodideReadyPromise = loadPyodide();
+pyodideReadyPromise.then(() => document.getElementById('pyStatus').textContent = 'Python ready');
+function defaultQuestions(c) {
+  const t = c.shortTitle.toLowerCase();
+  return [
+    [`Which statement best describes ${c.shortTitle}?`, ['A Python idea connected to the lesson', 'A file name only', 'A type of error only', 'A comment symbol'], 0],
+    ['What should you do after reading a new concept?', ['Skip practice', 'Practice with small examples', 'Only memorize definitions', 'Close the editor'], 1],
+    ['The main goal of this concept is to...', ['connect a known idea to Python', 'avoid running code', 'hide errors', 'use no examples'], 0],
+    [`Which is a good way to test ${t}?`, ['Write a small program', 'Never run the code', 'Remove all print statements', 'Use random symbols'], 0],
+    ['What does Python do with code line by line?', ['Usually executes statements in order', 'Always ignores the first line', 'Runs comments first', 'Only reads the last line'], 0],
+    ['Why are small examples useful?', ['They make debugging easier', 'They prevent learning', 'They remove all syntax', 'They are never needed'], 0],
+    ['When code gives an unexpected result, you should...', ['trace it step by step', 'delete everything', 'never test again', 'ignore the output'], 0],
+    ['A good beginner habit is to...', ['predict before running', 'avoid predictions', 'write huge programs first', 'never use output'], 0],
+    ['This site is designed around...', ['bite-sized lessons and lots of practice', 'long lectures only', 'memorizing without coding', 'no feedback'], 0]
+  ];
+}
+function getQuestions(c) { return c.qs && c.qs.length ? c.qs : defaultQuestions(c); }
+function getCodeStarter(c, pass) {
+  if (pass === 0) return c.starter || ('# Try this concept\n' + c.python);
+  if (pass === 1) return '# Modify this example and run it\n' + c.python.replace(/print/g, 'print');
+  return '# Create your own example using this concept\n# Then run it and explain the output\n\n';
+}
+function renderNav() {
+  const container = document.getElementById('navUnits'); container.innerHTML = '';
+  const byUnit = {}; concepts.forEach(c => { byUnit[c.unit] ??= {}; byUnit[c.unit][c.foundation] ??= []; byUnit[c.unit][c.foundation].push(c); });
+  Object.entries(byUnit).forEach(([unit, foundations]) => {
+    const unitEl = document.createElement('div'); unitEl.className = 'unit';
+    unitEl.innerHTML = `<button class="unit-head" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${unit}</span><span>⌄</span></button><div class="unit-body"></div>`;
+    const body = unitEl.querySelector('.unit-body');
+    Object.entries(foundations).forEach(([foundation, items]) => {
+      const f = document.createElement('div'); f.className = 'foundation-title'; f.textContent = foundation; body.appendChild(f);
+      items.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-row ' + (currentMode === 'concept' && currentConcept.id === c.id ? 'active ' : '') + (completed.has(c.id) ? 'done' : '');
+        btn.innerHTML = `<span class="dot"></span><span class="nav-main">${c.title}<span class="nav-small">${c.shortTitle}</span></span>`;
+        btn.onclick = () => selectConcept(c.id); body.appendChild(btn);
       });
-    }
-
-    window.currentProblem = problems[0];
-    window.completed = new Set(JSON.parse(localStorage.getItem("completedProblems") || "[]"));
-    window.savedCodes = JSON.parse(localStorage.getItem("savedCodes") || "{}");
-
-    let pyodideReadyPromise = loadPyodide();
-
-    pyodideReadyPromise.then(() => {
-      document.getElementById("status").textContent = "Python is ready.";
     });
-
-    function renderProblems() {
-      const list = document.getElementById("problemList");
-      list.innerHTML = "";
-
-      problems.forEach(problem => {
-        const btn = document.createElement("button");
-        btn.className = "problemBtn";
-        if (problem.id === window.currentProblem.id) btn.classList.add("active");
-
-        btn.innerHTML = `
-          <strong>${problem.id}. ${problem.title} ${window.completed.has(problem.id) ? "✓" : ""}</strong>
-          <div class="problemMeta">${problem.topic}</div>
-        `;
-
-        btn.onclick = () => selectProblem(problem.id);
-        list.appendChild(btn);
-      });
-
-      const percent = (window.completed.size / problems.length) * 100;
-
-      document.getElementById("progressText").textContent =
-        `Completed: ${window.completed.size} / ${problems.length}`;
-
-      document.getElementById("progressFill").style.width = percent + "%";
-    }
-
-    function selectProblem(id) {
-      window.currentProblem = problems.find(p => p.id === id);
-
-      document.getElementById("topicTag").textContent = window.currentProblem.topic;
-      document.getElementById("problemTitle").textContent =
-        `${window.currentProblem.id}. ${window.currentProblem.title}`;
-      document.getElementById("problemStatement").textContent = window.currentProblem.statement;
-      document.getElementById("problemExample").textContent = window.currentProblem.example;
-
-      document.getElementById("codeEditor").value =
-        window.savedCodes[window.currentProblem.id] || window.currentProblem.template;
-
-      document.getElementById("successBox").style.display = "none";
-
-      renderProblems();
-    }
-
-    function saveCode() {
-      window.savedCodes[window.currentProblem.id] =
-        document.getElementById("codeEditor").value;
-
-      localStorage.setItem("savedCodes", JSON.stringify(window.savedCodes));
-    }
-
-    function loadTemplate() {
-      document.getElementById("codeEditor").value = window.currentProblem.template;
-      saveCode();
-    }
-
-    function loadBlank() {
-      document.getElementById("codeEditor").value = "";
-      saveCode();
-    }
-
-    function resetProblemCode() {
-      document.getElementById("codeEditor").value = window.currentProblem.template;
-      saveCode();
-      clearOutput();
-    }
-
-    function clearOutput() {
-      document.getElementById("output").textContent = "Output will appear here.";
-    }
-
-    async function runCode() {
-      saveCode();
-
-      const output = document.getElementById("output");
-      const status = document.getElementById("status");
-      const code = document.getElementById("codeEditor").value;
-
-      output.textContent = "";
-      status.textContent = "Running...";
-
-      try {
-        const pyodide = await pyodideReadyPromise;
-
-        pyodide.setStdout({
-          batched: text => {
-            output.textContent += text + "\n";
-          }
-        });
-
-        pyodide.setStderr({
-          batched: text => {
-            output.textContent += text + "\n";
-          }
-        });
-
-        pyodide.setStdin({
-          stdin: () => prompt("Python input:") || ""
-        });
-
-        const result = await pyodide.runPythonAsync(code);
-
-        if (result !== undefined) {
-          output.textContent += result;
-        }
-
-        status.textContent = "Python is ready.";
-      } catch (error) {
-        output.textContent = error;
-        status.textContent = "Error.";
-      }
-    }
-
-    async function markComplete() {
-      window.completed.add(window.currentProblem.id);
-
-      localStorage.setItem("completedProblems", JSON.stringify([...window.completed]));
-
-      renderProblems();
-
-      document.getElementById("successBox").style.display = "block";
-
-      if (typeof saveCloudProgress === "function" && window.currentUser) {
-        await saveCloudProgress();
-      }
-    }
-
-    document.getElementById("codeEditor").addEventListener("input", saveCode);
-
-    selectProblem(1);
-    renderProblems();
-  </script>
+    container.appendChild(unitEl);
+  });
+  updateProgress();
+}
+function selectAbout() {
+  currentMode = 'about'; document.getElementById('app').classList.add('about-mode');
+  document.getElementById('rightPanel').classList.add('hidden'); document.getElementById('conceptPanel').classList.add('full');
+  document.getElementById('conceptPanel').innerHTML = `<div class="crumb">About this page</div><h2 class="about-title">Pierre Tutor</h2><p>This page was created by Dr. Purbi Adhya and Dr. Priyojit Palit, Math and Computer Science faculty of Spring Hill College.</p><div class="card soft-card"><h3>Purpose</h3><p>Students should regularly practice coding to successfully learn coding. This resource was made to complement resources for CSC 100 and CSC 101 and for review especially for the Computer Science, AI and Data Science major, Mathematics, and other majors who are interested in coding.</p></div><div class="card"><h3>Teaching approach</h3><p>The primary concept of this site is that lessons are bite-sized and include a lot of problems. Another primary rule of this teaching technique is to go from a known concept to an unknown concept. Each lesson starts with an idea students already know, then translates it into Python.</p></div><div class="card"><h3>Feedback</h3><p>If students see an error or want to give suggestions, they should click the button below.</p><a class="form-button" href="${GOOGLE_FORM_URL}" target="_blank" rel="noopener">Google Form</a><p class="note">Replace the placeholder Google Form URL in the HTML with your real form link.</p></div>`;
+  renderNav();
+}
+function selectConcept(id) {
+  currentMode = 'concept'; currentConcept = concepts.find(c => c.id === id) || concepts[0]; stepIndex = 0; answers = {};
+  document.getElementById('app').classList.remove('about-mode'); document.getElementById('rightPanel').classList.remove('hidden'); document.getElementById('conceptPanel').classList.remove('full');
+  renderConcept(); renderStage(); renderNav();
+}
+function renderConcept() {
+  const c = currentConcept;
+  document.getElementById('conceptPanel').innerHTML = `<div class="crumb">${c.unit} › ${c.foundation}</div><h2>${c.title}</h2><p>${c.description}</p><div class="card soft-card"><h3>Known idea</h3><p>${c.known}</p><h3 style="margin-top:16px">New Python idea</h3><p>${c.new}</p></div><div class="card"><h3>Short description</h3><p>${c.description}</p></div><div class="card"><h3>Math or everyday example</h3><div class="math-example">${c.math}</div></div><div class="card"><h3>How this translates to programming</h3><div class="translation"><div><strong>Python code</strong><div class="code-sample">${escapeHtml(c.python)}</div></div><div><strong>What to notice</strong><p class="note">Python uses precise symbols and function names. Run small examples and compare the output to the familiar idea.</p></div></div></div><div class="card"><h3>Details</h3>${c.details || ''}</div>`;
+}
+function escapeHtml(s) { return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+function renderStepBar() {
+  const bar = document.getElementById('stepBar'); bar.innerHTML = '';
+  for (let i=0;i<6;i++) { const d=document.createElement('div'); d.className='stepdot '+(i===stepIndex?'active':''); bar.appendChild(d); }
+}
+function renderStage() {
+  renderStepBar();
+  document.getElementById('rightTitle').textContent = currentConcept.shortTitle;
+  const isQuestion = stepIndex % 2 === 0;
+  if (isQuestion) renderQuestions(Math.floor(stepIndex/2)); else renderCoding(Math.floor(stepIndex/2));
+}
+function renderQuestions(pass) {
+  answers = {};
+  const qs = getQuestions(currentConcept).slice(pass*3, pass*3+3);
+  const stage = document.getElementById('stageContent');
+  stage.innerHTML = `<p class="note">Answer the questions, then continue.</p><div id="questions"></div><div class="right-actions"><button class="primary" onclick="checkAnswers()">Check</button><button class="ghost" onclick="renderStage()">Reset</button><button onclick="goNextStage()">Next</button></div><div class="feedback" id="overallFeedback"></div>`;
+  const qdiv = document.getElementById('questions');
+  qs.forEach((q, qi) => {
+    const div = document.createElement('div'); div.className = 'question'; div.innerHTML = `<strong>${qi+1}. ${q[0]}</strong>`;
+    q[1].forEach((opt, oi) => { const b=document.createElement('button'); b.className='option'; b.textContent=opt; b.onclick=()=>selectAnswer(qi,oi); div.appendChild(b); });
+    qdiv.appendChild(div);
+  });
+}
+function renderCoding(pass) {
+  const starter = getCodeStarter(currentConcept, pass);
+  const stage = document.getElementById('stageContent');
+  stage.innerHTML = `<p class="note">Try the concept in Python. The editor starts blank. Copy the starter only when you are ready.</p><div class="blank-title">Fill-in-the-blank starter</div><pre class="code-sample" id="starterCode"></pre><div class="right-actions"><button class="primary" onclick="copyStarter()">Copy starter</button><button class="ghost" onclick="blankEditor()">Blank editor</button><button onclick="goNextStage()">Next</button></div><div class="editor-shell"><div class="editor-top"><span>Python editor</span><span id="editorHint">Blank by default</span></div><div class="editor-grid"><div class="lines" id="lineNumbers">1</div><textarea id="codeEditor" spellcheck="false" placeholder="Write Python code here..."></textarea></div></div><div class="right-actions"><button class="primary" onclick="runCode()">Run code</button><button class="ghost" onclick="clearOutput()">Clear output</button><button onclick="markDone()">Mark concept done</button></div><h3>Output</h3><pre class="output" id="output">Output will appear here.</pre>`;
+  document.getElementById('starterCode').textContent = starter;
+  const editor = document.getElementById('codeEditor'); editor.value = ''; editor.addEventListener('input', updateLines); editor.addEventListener('scroll', syncScroll); updateLines();
+}
+function selectAnswer(qi, oi) { answers[qi] = oi; const q=document.querySelectorAll('.question')[qi]; q.querySelectorAll('.option').forEach((b,i)=>b.classList.toggle('selected',i===oi)); }
+function checkAnswers() {
+  const pass = Math.floor(stepIndex/2); const qs = getQuestions(currentConcept).slice(pass*3, pass*3+3); let score = 0;
+  document.querySelectorAll('.question').forEach((q, qi) => { q.querySelectorAll('.option').forEach((b, oi) => { b.classList.remove('correct','wrong'); if (oi === qs[qi][2]) b.classList.add('correct'); if (answers[qi] === oi && oi !== qs[qi][2]) b.classList.add('wrong'); }); if (answers[qi] === qs[qi][2]) score++; });
+  document.getElementById('overallFeedback').textContent = `You got ${score} out of 3 correct.`;
+}
+function goNextStage() { stepIndex = Math.min(stepIndex + 1, 5); answers = {}; renderStage(); }
+function copyStarter() { document.getElementById('codeEditor').value = document.getElementById('starterCode').textContent; updateLines(); }
+function blankEditor() { document.getElementById('codeEditor').value=''; clearOutput(); updateLines(); }
+function clearOutput() { const out=document.getElementById('output'); if(out) out.textContent='Output will appear here.'; }
+function updateLines() { const ed=document.getElementById('codeEditor'), ln=document.getElementById('lineNumbers'); if(!ed||!ln)return; const count=Math.max(12, ed.value.split('\n').length); ln.textContent=Array.from({length:count},(_,i)=>i+1).join('\n'); }
+function syncScroll() { const ed=document.getElementById('codeEditor'), ln=document.getElementById('lineNumbers'); if(ed&&ln) ln.scrollTop=ed.scrollTop; }
+async function runCode() {
+  const ed=document.getElementById('codeEditor'), out=document.getElementById('output'); if(!ed||!out)return;
+  out.textContent=''; document.getElementById('pyStatus').textContent='Running...';
+  try { const pyodide=await pyodideReadyPromise; pyodide.setStdout({batched:t=>out.textContent+=t+'\n'}); pyodide.setStderr({batched:t=>out.textContent+=t+'\n'}); pyodide.setStdin({stdin:()=>prompt('Python input:')||''}); const result=await pyodide.runPythonAsync(ed.value); if(result!==undefined) out.textContent+=result; document.getElementById('pyStatus').textContent='Python ready'; }
+  catch(e) { out.textContent=String(e); document.getElementById('pyStatus').textContent='Error'; }
+}
+function markDone() { completed.add(currentConcept.id); localStorage.setItem('ptCompletedV2', JSON.stringify([...completed])); renderNav(); const t=document.getElementById('toast'); t.style.display='block'; setTimeout(()=>t.style.display='none',1800); }
+function updateProgress() { const pct=Math.round((completed.size / concepts.length) * 100); document.getElementById('progressText').textContent = pct + '%'; document.getElementById('progressFill').style.width = pct + '%'; document.getElementById('progressNote').textContent = `${completed.size} of ${concepts.length} concepts marked complete.`; }
+document.getElementById('themeToggle').addEventListener('change', e => { document.body.classList.toggle('dark', e.target.checked); localStorage.setItem('ptThemeV2', e.target.checked ? 'dark' : 'light'); });
+if(localStorage.getItem('ptThemeV2')==='dark') { document.body.classList.add('dark'); document.getElementById('themeToggle').checked = true; }
+selectConcept('num1');
+</script>
 </body>
 </html>
